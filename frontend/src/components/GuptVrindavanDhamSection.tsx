@@ -152,7 +152,7 @@ export default function GuptVrindavanDhamSection() {
             <div className="absolute -top-10 right-0 sm:right-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full border-[10px] border-[#f3e8ff] pointer-events-none" />
 
             {/* Main Heading */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight pt-2">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight pt-2">
               Welcome to Hare Krishna <br className="hidden sm:inline" />
               Movement Dehradun
             </h2>

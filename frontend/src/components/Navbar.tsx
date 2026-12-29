@@ -74,20 +74,18 @@ export const Navbar: React.FC = () => {
 
   return (
     <nav className={`${
-      isHome 
-        ? 'fixed top-0 left-0 w-full z-50 transition-all duration-250 ease-out bg-transparent' 
+      isHome
+        ? 'fixed top-0 left-0 w-full z-50 transition-all duration-250 ease-out bg-transparent'
         : 'sticky top-0 left-0 w-full z-40 transition-all duration-250 ease-out bg-transparent'
     }`}>
       
       {/* Styles moved to globals.css for faster navigation */}
 
-      {/* NAVIGATION BAR LAYER (White Liquid Glass Style with Black Text or Transparent on Home) */}
+      {/* NAVIGATION BAR LAYER (Transparent at top, White Liquid Glass Pill on scroll) */}
       <div className={`transition-all duration-250 ease-out w-full ${
         scrolled 
           ? 'max-w-[1300px] w-[95%] mx-auto mt-2 sm:mt-3 rounded-full bg-white/85 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.14)] py-1.5 px-4 sm:px-6' 
-          : isHome
-            ? 'w-full bg-transparent border-none shadow-none py-3 sm:py-4'
-            : 'w-full bg-white/85 backdrop-blur-md border-b border-gray-200/40 py-1.5 sm:py-2 shadow-md'
+          : 'w-full bg-transparent border-none shadow-none py-3 sm:py-4'
       }`}>
         <div className={scrolled ? "px-4 sm:px-6 lg:px-8" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
           <div className="flex items-center justify-between gap-8 w-full">
@@ -100,7 +98,7 @@ export const Navbar: React.FC = () => {
                   width={200}
                   height={64}
                   priority
-                  className="h-12 sm:h-16 w-auto object-contain transition-transform hover:scale-105 drop-shadow-sm"
+                  className="h-12 sm:h-16 w-auto object-contain transition-transform hover:scale-105 drop-shadow-sm mix-blend-multiply"
                 />
                 <div className={`h-8 sm:h-11 w-[1.5px] rounded-full ${isHome && !scrolled ? 'bg-white/50' : 'bg-gray-300/70'}`} />
                 <Image 

@@ -50,23 +50,33 @@
     will-change: transform, opacity;
   }
   .font-instrument {
-    font-family: 'TC EN', sans-serif;
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   }
   .font-inter {
-    font-family: 'TC EN', sans-serif;
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   }
   .font-heading {
+    font-family: 'TC EN', sans-serif;
   }
   .font-nav {
-    font-family: 'TC EN', sans-serif;
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   }
   .font-body {
-    font-family: 'TC EN', sans-serif;
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  }
+  .font-sans {
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (min-width: 640px) {
+    .sm\:font-sans {
+      font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+    }
   }
   .font-card {
-    font-family: 'TC EN', sans-serif;
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   }
   .font-section-heading {
+    font-family: 'TC EN', sans-serif;
   }
   .font-balaram {
     font-family: 'Balaram', sans-serif;
@@ -91,6 +101,7 @@
 
 html {
   font-size: 18px;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -105,11 +116,12 @@ img, video {
 body {
   color: #121213;
   background-color: #FFFEFA;
-  font-family: 'TC EN', sans-serif;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: 'TC EN', sans-serif;
 }
 
 /* Custom premium scrollbar styling */
@@ -240,7 +252,7 @@ button.learn-more:hover .button-text {
   background-color: #000;
   color: #fff;
   text-decoration: none;
-  font-family: 'TC EN', 'Source Sans 3', sans-serif;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   font-weight: bold;
   border: 2px solid #fff;
   outline: 2px solid #000;
@@ -395,7 +407,7 @@ button.learn-more:hover .button-text {
   box-shadow: 0 2px 6px rgba(243, 131, 18, 0.2);
 }
 .glass-nav-link {
-  font-family: 'TC EN', sans-serif;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   color: #1f2937;
   font-size: 1.0625rem;
   font-weight: 500;
@@ -806,7 +818,7 @@ button.learn-more:hover .button-text {
   min-width: 200px;
   padding: 20px;
   height: 60px;
-  font-family: "TC EN", Poppins, Montserrat, sans-serif;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   font-style: normal;
   font-size: 16px;
   font-weight: 600;

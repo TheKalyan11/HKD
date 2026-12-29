@@ -10,7 +10,20 @@ export default function HomeCmsPage() {
   const [msg, setMsg] = useState({ text: '', type: '' });
   
   // Local state for edits
-  const defaultHero = ['/h1.webp', '/h2.webp', '/h3.webp'];
+  const defaultHero = [
+    '/hero/Ornate Twin Deity Floral Altar.png',
+    '/hero/Ornate Floral Temple Shrine Altar.png',
+    '/hero/Warm Satsang Lecture Hall Gathering.png',
+    '/hero/Jigyasa and Yoga Outreach Festival Booth.png',
+    '/hero/Community Gathering and Spiritual Service.webp',
+    '/hero/Social Activities_ Prasadam Distribution.webp',
+    '/hero/Social Activities_ Tabla Instruction.webp',
+    '/hero/Social Activities_ Human Huddle Celebration.png',
+    '/hero/Social Activities Event Banner.png',
+    '/hero/Social Activities_ Community Performance.png',
+    '/hero/Hindu Devotional Lecture with Ornate Shrine.png',
+    '/hero/WhatsApp Image 2026-12-29 at 8.03.40 PM.jpeg',
+  ];
   const defaultGallery = Array.from({ length: 29 }, (_, i) => `/Photo from Vishwas Murthy(${i + 1}).jpg`);
   
   const [heroImages, setHeroImages] = useState<string[]>(defaultHero);
@@ -65,7 +78,7 @@ export default function HomeCmsPage() {
   };
   
   const addHeroImage = () => {
-    if (heroImages.length < 10) {
+    if (heroImages.length < 12) {
       setHeroImages([...heroImages, '']);
     }
   };

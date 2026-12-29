@@ -75,7 +75,7 @@ export default function BecomeAMonkPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">THE MONASTIC JOURNEY</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
               Challenge <span className="text-[#d4af37]">Yourself</span>
             </h2>
           </div>

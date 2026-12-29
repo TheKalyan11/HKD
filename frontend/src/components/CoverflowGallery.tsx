@@ -74,7 +74,7 @@ export default function CoverflowGallery() {
             <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">Glimpses</span>
             <div className="h-px w-10 bg-current"></div>
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-[56px] font-section-heading font-medium leading-[1.1] text-[#3b2b2f] tracking-tight text-center drop-shadow-sm">
+          <h2 className="text-4xl md:text-5xl font-section-heading font-extrabold leading-[1.1] text-[#3b2b2f] tracking-tight text-center drop-shadow-sm">
             Temple <span className="text-[#d4af37]">Gallery</span>
           </h2>
         </div>

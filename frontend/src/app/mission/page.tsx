@@ -45,7 +45,7 @@ export default function OurMissionPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
           
           <div className="max-w-none text-[#5c5245] font-sans text-[16px] sm:text-[17px] md:text-[18px] leading-relaxed">
-            <h2 className="text-2xl sm:text-3xl md:text-[40px] font-extrabold text-[#072149] tracking-tight mb-6 text-center">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-6 text-center">
               What is the mission of human life?
             </h2>
 
@@ -66,7 +66,7 @@ export default function OurMissionPage() {
 
             <MissionBook />
 
-            <h2 className="text-2xl sm:text-3xl md:text-[40px] font-extrabold text-[#072149] tracking-tight mb-6 mt-10">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-6 mt-10">
               How does this work?
             </h2>
             

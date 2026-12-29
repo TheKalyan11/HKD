@@ -27,8 +27,7 @@ export default function FolkNavbar() {
   return (
     <div className={`sticky z-50 transition-all duration-300 ${scrolled ? "top-3 px-3 sm:px-6" : "top-0 w-full"}`}>
       <header
-        style={{ fontFamily: "'TC EN', sans-serif" }}
-        className={`transition-all duration-300 ${
+        className={`font-nav transition-all duration-300 ${
           scrolled
             ? `max-w-6xl mx-auto ${mobileMenuOpen ? "rounded-3xl" : "rounded-full"} bg-white/75 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.14)]`
             : "w-full bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm"
@@ -117,8 +116,7 @@ export default function FolkNavbar() {
         {/* Mobile Dropdown Panel */}
         {mobileMenuOpen && (
           <div
-            className="md:hidden w-full bg-white/95 backdrop-blur-xl border-t border-gray-100/50 px-6 py-4 flex flex-col gap-4 rounded-b-3xl"
-            style={{ fontFamily: "'TC EN', sans-serif" }}
+            className="md:hidden font-nav w-full bg-white/95 backdrop-blur-xl border-t border-gray-100/50 px-6 py-4 flex flex-col gap-4 rounded-b-3xl"
           >
             {FOLK_NAV.map((item) => {
               if (item.label === "Back to Website") {

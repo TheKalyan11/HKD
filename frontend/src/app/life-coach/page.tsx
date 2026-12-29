@@ -257,7 +257,7 @@ export default function LifeCoachPage() {
               <div className="inline-block px-3 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold uppercase tracking-wider">
                 Broader Perspective
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 Organize Your Personal &amp; Professional Life for{" "}
                 <span className="text-amber-600">Higher Productivity with Lesser Effort</span>
               </h2>
@@ -341,7 +341,7 @@ export default function LifeCoachPage() {
             <span className="text-amber-700 font-bold uppercase tracking-widest text-xs sm:text-sm">
               Tailored Guidance
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mt-3 mb-4 tracking-tight">
               Areas Where Our Life Coaches Can Bring{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-600">
                 TRANSFORMATION
@@ -400,7 +400,7 @@ export default function LifeCoachPage() {
       <section className="relative overflow-hidden bg-[#FBF9F5] py-8 md:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
               Salient Features of the <span className="text-amber-600">Coaching Process</span>
             </h2>
             <p className="text-slate-600 text-lg">
@@ -436,7 +436,7 @@ export default function LifeCoachPage() {
             <span className="text-amber-700 font-bold uppercase tracking-widest text-xs sm:text-sm">
               Real Impact
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-2 mb-4 tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mt-2 mb-4 tracking-tight">
               Testimonials from Our <span className="text-amber-600">Achievers</span>
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">

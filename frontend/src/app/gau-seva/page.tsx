@@ -236,7 +236,7 @@ export default function GauSevaPage() {
       <section className="px-6 sm:px-12 max-w-[1440px] mx-auto border-b border-gray-100 py-8 md:py-12">
         <div className="flex items-center justify-center gap-3.5 mb-4 text-center">
           <span className="h-10 w-2 bg-[#c89b27] rounded-full"></span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#051937] tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-[#051937] tracking-tight">
             Gaushala Facilities
           </h2>
         </div>
@@ -248,7 +248,7 @@ export default function GauSevaPage() {
           {/* Facility 1 */}
           <div className="bg-white rounded-[32px] overflow-hidden border border-[#eee8d7] shadow-[0_6px_30px_rgba(0,0,0,0.04)] hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
             <div className="h-56 sm:h-60 lg:h-64 overflow-hidden relative">
-              <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/12/gau-1.png" 
+              <img loading="lazy" src="/gau-facility-1.webp" 
                 alt="Care & Medical" 
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
@@ -267,7 +267,7 @@ export default function GauSevaPage() {
           {/* Facility 2 */}
           <div className="bg-white rounded-[32px] overflow-hidden border border-[#eee8d7] shadow-[0_6px_30px_rgba(0,0,0,0.04)] hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
             <div className="h-56 sm:h-60 lg:h-64 overflow-hidden relative">
-              <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/12/gau-2.png" 
+              <img loading="lazy" src="/gau-facility-2.webp" 
                 alt="Nutritious Food" 
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
@@ -286,7 +286,7 @@ export default function GauSevaPage() {
           {/* Facility 3 */}
           <div className="bg-white rounded-[32px] overflow-hidden border border-[#eee8d7] shadow-[0_6px_30px_rgba(0,0,0,0.04)] hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
             <div className="h-56 sm:h-60 lg:h-64 overflow-hidden relative">
-              <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/12/gau-3.png" 
+              <img loading="lazy" src="/gau-facility-3.webp" 
                 alt="Herbs & Supplements" 
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
@@ -305,7 +305,7 @@ export default function GauSevaPage() {
           {/* Facility 4 */}
           <div className="bg-white rounded-[32px] overflow-hidden border border-[#eee8d7] shadow-[0_6px_30px_rgba(0,0,0,0.04)] hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between">
             <div className="h-56 sm:h-60 lg:h-64 overflow-hidden relative">
-              <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx2cjjqXE7kvsFEhYuU76OiETX4bm_DEsePebiLAtghNIXsmBSgk5lDvo&s=10" 
+              <img loading="lazy" src="/gau-facility-4.webp" 
                 alt="Modern Infrastructure" 
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
@@ -331,7 +331,7 @@ export default function GauSevaPage() {
             <div className="bg-white rounded-[32px] p-6 sm:p-10 shadow-2xl border border-[#c89b27]/30">
               
               <div className="text-center mb-8">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#051937] tracking-tight">
+                <h2 className="text-4xl md:text-5xl font-extrabold text-[#051937] tracking-tight">
                   Contribute To <span className="text-[#c89b27]">Gau-Seva</span>
                 </h2>
               </div>

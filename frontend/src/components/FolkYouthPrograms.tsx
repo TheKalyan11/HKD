@@ -28,7 +28,7 @@ export default function FolkYouthPrograms() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 relative">
-          <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#0a3d73] tracking-tight uppercase mb-4 drop-shadow-sm">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-[#0a3d73] tracking-tight uppercase mb-4 drop-shadow-sm">
             Youth Programs
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-[#cca75b] to-[#e6c875] mx-auto rounded-full shadow-sm" />

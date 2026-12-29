@@ -25,9 +25,18 @@ const VolunteerBanner = dynamic(() => import('@/components/VolunteerBanner'), { 
 // Stable constant declared outside component to prevent re-creation on render
 
 const heroSlides = [
-  '/h1.webp',
-  '/h2.webp',
-  '/h3.webp'
+  '/hero/Ornate Twin Deity Floral Altar.png',
+  '/hero/Ornate Floral Temple Shrine Altar.png',
+  '/hero/Warm Satsang Lecture Hall Gathering.png',
+  '/hero/Jigyasa and Yoga Outreach Festival Booth.png',
+  '/hero/Community Gathering and Spiritual Service.webp',
+  '/hero/Social Activities_ Prasadam Distribution.webp',
+  '/hero/Social Activities_ Tabla Instruction.webp',
+  '/hero/Social Activities_ Human Huddle Celebration.png',
+  '/hero/Social Activities Event Banner.png',
+  '/hero/Social Activities_ Community Performance.png',
+  '/hero/Hindu Devotional Lecture with Ornate Shrine.png',
+  '/hero/WhatsApp Image 2026-12-29 at 8.03.40 PM.jpeg',
 ];
 
 
@@ -427,7 +436,7 @@ export default function Home() {
                   <div className="h-px w-12 bg-current lg:hidden"></div>
                 </div>
 
-                <h2 className="text-4xl md:text-5xl lg:text-[56px] font-section-heading text-[#3b2b2f] font-medium leading-[1.1] drop-shadow-sm">
+                <h2 className="text-4xl md:text-5xl font-section-heading text-[#3b2b2f] font-extrabold tracking-tight leading-[1.1] drop-shadow-sm">
                   Hare Krishna Movement <br className="hidden lg:block" />
                   <span className="text-[#d4af37]">Dehradun</span>
                 </h2>
@@ -488,7 +497,7 @@ export default function Home() {
 
       {/* 6. ONLINE DONATIONS SECTION */}
       <section className="relative w-full bg-[#faf8f5] overflow-hidden flex flex-col items-center py-8 md:py-12">
-        <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           {/* Section Header */}
           <div className="flex flex-col items-center text-center mb-10 relative">
@@ -502,7 +511,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-10 relative z-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-6 relative z-20">
             {[
               {
                 title: "Gau Seva",
@@ -541,10 +550,10 @@ export default function Home() {
                 </div>
 
                 <div className="px-4 flex flex-col flex-grow">
-                  <h3 className="text-[28px] lg:text-[32px] font-bold text-[#18181b] tracking-tight mb-1 leading-tight">
+                  <h3 className="text-[24px] sm:text-[26px] xl:text-[28px] font-bold text-[#18181b] tracking-tight mb-2.5 leading-snug">
                     {seva.title}
                   </h3>
-                  <p className="text-[#a1a1aa] text-[15px] mb-6 flex-grow line-clamp-3">
+                  <p className="text-[#64748b] text-[15px] leading-relaxed mb-6">
                     {seva.desc}
                   </p>
                   
@@ -622,7 +631,7 @@ export default function Home() {
               min-height: 480px;
               height: auto;
               background-color: #ffffff;
-              font-family: 'TC EN', sans-serif;
+              font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
               border-radius: 12px;
               box-shadow: 15px 15px 30px #d9d9d9, -15px -15px 30px #ffffff;
               transition: border-radius cubic-bezier(0.075, 0.82, 0.165, 1) 1s, transform cubic-bezier(0.075, 0.82, 0.165, 1) 1s;

@@ -1,11 +1,10 @@
 import React from "react";
-import { Utensils, TreePine } from "lucide-react";
 import Image from "next/image";
 
 export default function ExploreTemple() {
   return (
     <section className="relative w-full bg-[#faf8f5] overflow-hidden font-sans py-8 md:py-12">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}
         <div className="mb-10 sm:mb-14 flex flex-col items-center sm:items-start">
@@ -81,8 +80,14 @@ export default function ExploreTemple() {
           <div className="relative rounded-[32px] overflow-hidden shadow-[0_12px_40px_rgb(251,191,36,0.15)] border-[6px] border-white group col-span-1 md:col-span-2 lg:col-span-3 lg:row-span-1 row-span-1 bg-gradient-to-br from-amber-400 to-amber-600 p-6 sm:p-10 flex flex-col justify-center text-white">
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <div className="w-[60px] h-[60px] shrink-0 rounded-full bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center transform transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110 shadow-inner">
-                <Utensils className="w-7 h-7 text-white drop-shadow-sm" />
+              <div className="relative w-[72px] h-[72px] shrink-0 rounded-full overflow-hidden border-2 border-white/60 shadow-lg transform transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 bg-amber-500">
+                <Image
+                  src="/dining-icon.webp"
+                  alt="Annakoot Satvik Dining"
+                  fill
+                  sizes="72px"
+                  className="object-cover scale-110"
+                />
               </div>
               <div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold mb-2 tracking-tight">Dining Options</h3>
