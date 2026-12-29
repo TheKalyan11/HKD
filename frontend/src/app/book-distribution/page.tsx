@@ -310,7 +310,7 @@ export default function BookDistributionPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">OUR INITIATIVES</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
               Where We <span className="text-[#d4af37]">Reach</span>
             </h2>
           </Reveal>
@@ -389,7 +389,7 @@ export default function BookDistributionPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">JOIN THE MISSION</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl text-[#072149] font-extrabold tracking-tight">
+            <h2 className="text-4xl md:text-5xl text-[#072149] font-extrabold tracking-tight">
               Get <span className="text-[#d4af37]">Involved</span>
             </h2>
           </Reveal>

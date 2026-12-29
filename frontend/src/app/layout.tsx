@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import { constructMetadata } from "@/config/seo";
 import "./globals.css";
 import dynamic from "next/dynamic";
 import Script from "next/script";
+
+const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
+});
 
 import { CmsProvider } from "@/components/CmsContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -22,11 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={hankenGrotesk.variable} suppressHydrationWarning>
       <head>
         <link rel="dns-prefetch" href="https://hkmdehradun.org" />
       </head>
-      <body className="bg-cream-50 antialiased overflow-x-clip max-w-[100vw] w-full">
+      <body className={`${hankenGrotesk.variable} ${hankenGrotesk.className} bg-cream-50 font-sans antialiased overflow-x-clip max-w-[100vw] w-full`}>
         <NextTopLoader
           color="#d4af37"
           initialPosition={0.08}

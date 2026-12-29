@@ -262,7 +262,20 @@ router.get('/pages/:pageId', async (req, res) => {
           content: 'We are dedicated to establishing high standards of cow care (Gau Seva), organizing daily food distribution (Annadana Seva), and promoting classical spiritual education across the region.',
         },
         bannerText: 'Upcoming Auspicious Ekadashi and Child Annadana Seva Festivals. Participate Online!',
-        heroSlides: ['/h1.webp', '/h2.webp', '/h3.webp'],
+        heroSlides: [
+          '/hero/Ornate Twin Deity Floral Altar.png',
+          '/hero/Ornate Floral Temple Shrine Altar.png',
+          '/hero/Warm Satsang Lecture Hall Gathering.png',
+          '/hero/Jigyasa and Yoga Outreach Festival Booth.png',
+          '/hero/Community Gathering and Spiritual Service.webp',
+          '/hero/Social Activities_ Prasadam Distribution.webp',
+          '/hero/Social Activities_ Tabla Instruction.webp',
+          '/hero/Social Activities_ Human Huddle Celebration.png',
+          '/hero/Social Activities Event Banner.png',
+          '/hero/Social Activities_ Community Performance.png',
+          '/hero/Hindu Devotional Lecture with Ornate Shrine.png',
+          '/hero/WhatsApp Image 2026-12-29 at 8.03.40 PM.jpeg',
+        ],
         dailyDarshan: { imageUrl: '/h2.webp', date: new Date().toISOString() },
         templeGallery: []
       };

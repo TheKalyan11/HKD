@@ -45,7 +45,7 @@ export default function AboutDonationSection() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-[42px] font-extrabold text-[#18181b] leading-[1.2] tracking-tight mb-8">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#18181b] leading-[1.2] tracking-tight mb-8">
               Temple Donation Online – Donate Online to Hare Krishna Movement Dehradun
             </h2>
 

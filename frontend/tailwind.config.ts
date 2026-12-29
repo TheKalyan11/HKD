@@ -10,10 +10,10 @@ const config: Config = {
     extend: {
       fontFamily: {
         heading: ['"TC EN"', 'sans-serif'],
-        nav: ['"TC EN"', 'sans-serif'],
-        body: ['"TC EN"', 'sans-serif'],
-        card: ['"TC EN"', 'sans-serif'],
-        sans: ['"TC EN"', 'sans-serif'],
+        nav: ['var(--font-hanken)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['var(--font-hanken)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        card: ['var(--font-hanken)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-hanken)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         serif: ['"TC EN"', 'sans-serif'],
       },
       colors: {

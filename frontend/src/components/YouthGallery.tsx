@@ -26,7 +26,7 @@ export default function YouthGallery() {
     <section className="bg-white relative overflow-hidden py-8 md:py-12" id="gallery">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#02144c] tracking-widest uppercase mb-3">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-[#02144c] tracking-tight uppercase mb-3">
             Youth Gallery
           </h2>
           <p className="text-[#02144c]/85 text-xs sm:text-sm md:text-base font-semibold max-w-2xl mx-auto leading-relaxed">

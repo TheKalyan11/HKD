@@ -349,7 +349,7 @@ export default function SelfEmpowermentWorkshopsPage() {
               </h1>
 
               {/* Subtitle / Tagline */}
-              <div className="text-base sm:text-xl md:text-2xl font-bold uppercase tracking-widest text-[#D93025] font-serif sm:font-sans">
+              <div className="text-base sm:text-xl md:text-2xl font-bold uppercase tracking-widest text-[#D93025] font-sans">
                 Get Power Packed • Rise Above The Roles
               </div>
 
@@ -452,7 +452,7 @@ export default function SelfEmpowermentWorkshopsPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF7A00]/10 border border-[#FF7A00]/20 text-[#FF7A00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Complete Workshop Curriculum
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-black leading-tight tracking-tight mb-5 bg-gradient-to-br from-[#072149] via-[#041229] to-[#FF7A00] bg-clip-text text-transparent">
+            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5 bg-gradient-to-br from-[#072149] via-[#041229] to-[#FF7A00] bg-clip-text text-transparent">
               The 12 Sessions across 6 Vital Dimensions
             </h2>
             <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-8 font-medium">
@@ -657,7 +657,7 @@ export default function SelfEmpowermentWorkshopsPage() {
             <span className="px-4 py-1.5 rounded-full bg-[#072149] text-[#F5C518] text-xs font-black uppercase tracking-widest inline-block mb-3">
               Comprehensive Masterclass
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#072149] tracking-tight mb-4">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-4">
               All 12 Sessions by Category
             </h2>
             <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
@@ -753,7 +753,7 @@ export default function SelfEmpowermentWorkshopsPage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-wider uppercase">
               ⚡ High-Performance Mindset
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#072149] leading-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight leading-tight">
               Why Are These Workshops Different?
             </h2>
             <p className="text-gray-600 text-base sm:text-lg leading-relaxed">

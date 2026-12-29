@@ -251,7 +251,7 @@ export default function EkadashiSevaPage() {
       <section className="px-6 sm:px-12 max-w-[1440px] mx-auto border-b border-gray-100 py-8 md:py-12">
         <div className="flex items-center justify-center gap-3.5 mb-4 text-center">
           <span className="h-10 w-2 bg-[#c89b27] rounded-full"></span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#051937] tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-[#051937] tracking-tight">
             Blessings Multiply on <span className="text-[#c89b27]">Ekadashi</span>
           </h2>
         </div>
@@ -329,7 +329,7 @@ export default function EkadashiSevaPage() {
             <div className="bg-white rounded-[32px] p-6 sm:p-10 shadow-2xl border border-[#c89b27]/30">
               
               <div className="text-center mb-8">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#051937] tracking-tight">
+                <h2 className="text-4xl md:text-5xl font-extrabold text-[#051937] tracking-tight">
                   Contribute To <span className="text-[#c89b27]">Ekadashi-Seva</span>
                 </h2>
               </div>
@@ -583,7 +583,7 @@ export default function EkadashiSevaPage() {
       <section className="px-6 sm:px-10 max-w-[1440px] mx-auto py-8 md:py-12">
         <div className="flex items-center justify-center gap-3.5 mb-3 text-center">
           <span className="h-8 w-1.5 bg-[#c89b27] rounded-full"></span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#051937] tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-[#051937] tracking-tight">
             Gallery of <span className="text-[#c89b27]">Ekadashi-Seva</span>
           </h2>
         </div>

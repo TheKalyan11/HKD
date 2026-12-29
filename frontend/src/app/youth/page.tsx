@@ -259,7 +259,7 @@ export default function YouthFOLKPage() {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full font-sans">
 
       {/* ── CUSTOM FOLK NAVBAR (Liquid Glass Style with Round Edges on Scroll) ──────────────── */}
       <FolkNavbar />
@@ -387,7 +387,7 @@ export default function YouthFOLKPage() {
                 </div>
 
                 {/* Heading */}
-                <h2 className="text-3xl sm:text-5xl font-black text-[#04235f] tracking-tight leading-tight mb-6">
+                <h2 className="text-4xl md:text-5xl font-extrabold text-[#04235f] tracking-tight leading-tight mb-6">
                   Transforming Youth Through <span className="text-[#d99500]">Timeless Wisdom</span>
                 </h2>
 
@@ -422,7 +422,7 @@ export default function YouthFOLKPage() {
                 WE HELP YOU
               </div>
 
-              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.02] mb-6">
+              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.08] mb-6">
                 <span className="block text-[#04235f]">UNDERSTAND</span>
                 <span className="block text-[#d99500] drop-shadow-sm">
                   YOUR SELF
@@ -494,7 +494,7 @@ export default function YouthFOLKPage() {
         <div className="max-w-6xl mx-auto px-6">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-              <h2 className="text-2xl sm:text-3xl md:text-[36px] font-extrabold text-[#333E4F] tracking-tight uppercase mb-3 sm:mb-4">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-[#333E4F] tracking-tight uppercase mb-3 sm:mb-4">
                 GET EMPOWERED
               </h2>
               <p className="text-[#64748B] text-xs sm:text-sm md:text-[15px] font-normal leading-relaxed">
@@ -566,7 +566,7 @@ export default function YouthFOLKPage() {
               
               <Reveal delay={0.1}>
                 <div className="flex items-start gap-3">
-                  <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#02144c] leading-tight tracking-tight">
+                  <h2 className="text-4xl md:text-5xl font-extrabold text-[#02144c] leading-tight tracking-tight">
                     Empowering Youth,<br />
                     <span className="text-[#d99500] bg-gradient-to-r from-[#d99500] to-[#b7791f] bg-clip-text text-transparent">Enlightening Minds.</span>
                   </h2>
@@ -668,7 +668,7 @@ export default function YouthFOLKPage() {
 
         <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
           <Reveal>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#02144c] tracking-widest uppercase mb-3">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#02144c] tracking-tight uppercase mb-3">
               THE BIG PICTURE
             </h2>
             <p className="text-[#02144c]/85 text-xs sm:text-sm md:text-base font-semibold max-w-2xl mx-auto mb-14 leading-relaxed">

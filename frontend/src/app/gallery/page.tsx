@@ -34,7 +34,7 @@ export default function GalleryPage() {
   }).filter(item => item.url);
 
   return (
-    <div className="min-h-screen bg-[#faf8f5]">
+    <div className="min-h-screen bg-[#faf8f5] font-sans">
       <FolkNavbar />
       <div className="max-w-6xl mx-auto px-4 py-12">
 

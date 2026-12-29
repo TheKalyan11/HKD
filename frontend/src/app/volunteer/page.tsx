@@ -243,7 +243,7 @@ export default function VolunteerPage() {
               
               {/* Intro Section */}
               <Reveal>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl text-[#072149] leading-tight mb-6 font-extrabold tracking-tight">
+                <h2 className="text-4xl md:text-5xl text-[#072149] leading-tight mb-6 font-extrabold tracking-tight">
                   Offer your time, <span className="text-[#d4af37]">energy and love</span>
                 </h2>
                 <div className="space-y-6 text-[#5c5245] text-[16px] sm:text-[17px] md:text-[18px] leading-relaxed font-normal">
@@ -422,7 +422,7 @@ export default function VolunteerPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">TRANSFORMATION & PURPOSE</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
               Why <span className="text-[#d4af37]">Volunteer?</span>
             </h2>
           </Reveal>
@@ -492,7 +492,7 @@ export default function VolunteerPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">OPPORTUNITIES FOR SERVICE</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
               Areas of <span className="text-[#d4af37]">Seva</span>
             </h2>
           </Reveal>
