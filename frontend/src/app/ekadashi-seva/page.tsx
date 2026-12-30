@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Script from "next/script";
 import { apiService } from "@/services/api";
 import { isValidEmail, isValidPhone, isValidName } from "@/lib/validation";
+import { ensureRazorpayLoaded, getPaymentErrorMessage } from "@/lib/razorpay";
 
 export default function EkadashiSevaPage() {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
@@ -117,8 +118,13 @@ export default function EkadashiSevaPage() {
         deliveryAddress: receivePrasadam ? deliveryAddress : null
       });
 
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || orderData.keyId;
+      if (!razorpayKey) {
+        throw new Error("MISSING_RAZORPAY_KEY");
+      }
+
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, // No hardcoded fallback
+        key: razorpayKey,
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Hare Krishna Movement Dehradun",
@@ -171,6 +177,7 @@ export default function EkadashiSevaPage() {
         },
       };
 
+      await ensureRazorpayLoaded();
       const rzp = new (window as any).Razorpay(options);
       rzp.on("payment.failed", function (response: any) {
         setLoading(false);
@@ -179,11 +186,7 @@ export default function EkadashiSevaPage() {
       rzp.open();
     } catch (error) {
       console.error(error);
-      if ((error as any).response && (error as any).response.data && (error as any).response.data.error) {
-        alert((error as any).response.data.error);
-      } else {
-        alert("Failed to initiate payment. Please try again.");
-      }
+      alert(getPaymentErrorMessage(error));
       setLoading(false);
     }
   };
@@ -191,7 +194,7 @@ export default function EkadashiSevaPage() {
   return (
     <main className="min-h-screen bg-[#FAFAFA] text-[#0A0A0A] font-sans selection:bg-[#0A0A0A] selection:text-white relative z-0">
       
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
 
       {/* ── HERO BANNER ─────────────────────────────────────── */}
       <section className="relative overflow-hidden z-10 py-8 md:py-12">

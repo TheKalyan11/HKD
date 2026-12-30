@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { apiService } from "@/services/api";
 import { isValidEmail, isValidPhone, isValidName } from "@/lib/validation";
+import { ensureRazorpayLoaded, getPaymentErrorMessage } from "@/lib/razorpay";
 import Link from "next/link";
 import Script from "next/script";
 import { ChevronLeft, Check, ShieldCheck, Heart } from "lucide-react";
@@ -441,8 +442,13 @@ export default function FestivalDetail({ slug }: { slug: string }) {
         deliveryAddress: receivePrasadam ? address : null
       });
 
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || orderData.keyId;
+      if (!razorpayKey) {
+        throw new Error("MISSING_RAZORPAY_KEY");
+      }
+
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, // No hardcoded fallback
+        key: razorpayKey,
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Hare Krishna Movement Dehradun",
@@ -497,6 +503,7 @@ export default function FestivalDetail({ slug }: { slug: string }) {
         },
       };
 
+      await ensureRazorpayLoaded();
       const rzp = new (window as any).Razorpay(options);
       rzp.on("payment.failed", function (response: any) {
         setLoading(false);
@@ -505,14 +512,14 @@ export default function FestivalDetail({ slug }: { slug: string }) {
       rzp.open();
     } catch (err) {
       console.error("Error creating order:", err);
-      alert("Could not initiate payment. Please verify your connection or try again.");
+      alert(getPaymentErrorMessage(err));
       setLoading(false);
     }
   };
 
   return (
     <div className="min-h-screen bg-[#faf8f5] text-gray-800 pt-0 pb-16 font-sans">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
       {/* Hero Banner */}
       {festival.heroImage ? (
         <div className="w-full relative bg-[#0a0f1c] flex flex-col items-center justify-center pt-10 sm:pt-16 overflow-hidden">

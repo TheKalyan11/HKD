@@ -92,7 +92,8 @@ const allowedOrigins = [
 app.use(cors({
   origin: (origin, callback) => {
     const isDev = process.env.NODE_ENV !== 'production';
-    if (!origin || isDev || allowedOrigins.includes(origin)) {
+    const isVercelOrigin = typeof origin === 'string' && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin);
+    if (!origin || isDev || isVercelOrigin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
