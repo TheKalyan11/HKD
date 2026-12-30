@@ -451,7 +451,7 @@ export default function LifeCoachPage() {
             {TESTIMONIALS.map((testi, idx) => (
               <div
                 key={idx}
-                className="flex flex-col justify-between p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm mx-4 w-[360px] sm:w-[420px] flex-shrink-0 transition-all hover:shadow-md"
+                className="flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-100 shadow-sm mx-2.5 sm:mx-4 w-[290px] sm:w-[380px] lg:w-[420px] flex-shrink-0 transition-all hover:shadow-md"
               >
                 <div>
                   {/* Blue Double Quotes exactly like image */}

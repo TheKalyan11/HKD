@@ -58,15 +58,7 @@ export const Navbar: React.FC = () => {
         { name: 'Challenge Yourself', href: '/become-a-monk' }
       ]
     },
-    { 
-      name: 'Gallery', 
-      href: '/gallery', 
-      hasDropdown: true,
-      dropdownItems: [
-        { name: 'Daily Darshan', href: '/daily-darshan' },
-        { name: 'Latest Events', href: '/events' }
-      ]
-    },
+    { name: 'Gallery', href: '/daily-darshan', hasDropdown: false },
     { name: 'Youth Programs', href: '/youth', hasDropdown: false },
     { name: 'Blogs', href: '/blogs', hasDropdown: false },
     { name: 'Donate', href: '/donate', hasDropdown: false },
@@ -88,9 +80,9 @@ export const Navbar: React.FC = () => {
           : 'w-full bg-transparent border-none shadow-none py-3 sm:py-4'
       }`}>
         <div className={scrolled ? "px-4 sm:px-6 lg:px-8" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className="flex items-center justify-between gap-8 w-full">
+          <div className="flex items-center justify-between gap-2 sm:gap-6 xl:gap-8 w-full">
             
-            <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+            <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
               <Link href="/" prefetch={true} className="flex-shrink-0 flex items-center gap-2 sm:gap-3.5">
                 <Image
                   src="/fh.webp"
@@ -98,16 +90,16 @@ export const Navbar: React.FC = () => {
                   width={200}
                   height={64}
                   priority
-                  className="h-12 sm:h-16 w-auto object-contain transition-transform hover:scale-105 drop-shadow-sm mix-blend-multiply"
+                  className="h-10 sm:h-14 xl:h-16 w-auto object-contain transition-transform hover:scale-105 drop-shadow-sm mix-blend-multiply"
                 />
-                <div className={`h-8 sm:h-11 w-[1.5px] rounded-full ${isHome && !scrolled ? 'bg-white/50' : 'bg-gray-300/70'}`} />
+                <div className={`h-7 sm:h-11 w-[1.5px] rounded-full ${isHome && !scrolled ? 'bg-white/50' : 'bg-gray-300/70'}`} />
                 <Image 
                   src="/sp%20logo.webp" 
                   alt="Srila Prabhupada Portrait"
                   width={200}
                   height={64}
                   priority 
-                  className="h-12 sm:h-16 w-auto object-contain transition-transform hover:scale-105 drop-shadow-sm"
+                  className="h-10 sm:h-14 xl:h-16 w-auto object-contain transition-transform hover:scale-105 drop-shadow-sm"
                 />
               </Link>
 

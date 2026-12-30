@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,7 +27,7 @@ const VolunteerBanner = dynamic(() => import('@/components/VolunteerBanner'), { 
 const heroSlides = [
   '/hero/Ornate Twin Deity Floral Altar.png',
   '/hero/Ornate Floral Temple Shrine Altar.png',
-  '/hero/Warm Satsang Lecture Hall Gathering.png',
+  '/hero/22.jpeg',
   '/hero/Jigyasa and Yoga Outreach Festival Booth.png',
   '/hero/Community Gathering and Spiritual Service.webp',
   '/hero/Social Activities_ Prasadam Distribution.webp',
@@ -37,6 +37,8 @@ const heroSlides = [
   '/hero/Social Activities_ Community Performance.png',
   '/hero/Hindu Devotional Lecture with Ornate Shrine.png',
   '/hero/WhatsApp Image 2026-12-29 at 8.03.40 PM.jpeg',
+  '/hero/008.jpeg',
+  '/hero/09.jpeg',
 ];
 
 
@@ -84,11 +86,14 @@ export default function Home() {
   const { pageContent, fetchPageContent, isLoading, editMode } = useCms();
 
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [prevSlideIdx, setPrevSlideIdx] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({ 0: true });
 
   const [isHovered, setIsHovered] = useState(false);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const heroTouchStartX = useRef<number | null>(null);
 
   const [latestBlogs, setLatestBlogs] = useState<any[]>([]);
 
@@ -198,60 +203,79 @@ export default function Home() {
 
 
 
-  // 1. Initial CMS Fetch Effect
+  const totalSlides = currentHeroSlides.length;
 
+  const goToSlide = useCallback(
+    (targetIdx: number) => {
+      if (totalSlides <= 1) return;
+      const normalized = ((targetIdx % totalSlides) + totalSlides) % totalSlides;
+      setCurrentSlide((curr) => {
+        if (curr === normalized) return curr;
+        setPrevSlideIdx(curr);
+        return normalized;
+      });
+    },
+    [totalSlides]
+  );
+
+  const prevSlide = useCallback(() => {
+    goToSlide(currentSlide - 1);
+  }, [currentSlide, goToSlide]);
+
+  const nextSlide = useCallback(() => {
+    goToSlide(currentSlide + 1);
+  }, [currentSlide, goToSlide]);
+
+  // Preload upcoming & wrap-around slides smoothly in background
   useEffect(() => {
-
-    fetchPageContent('home');
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fetchPageContent]);
-
-
-
-  // 2. Dedicated Auto-scrolling slide interval effect
-
-  useEffect(() => {
+    if (isHovered || totalSlides <= 1) return;
 
     const slideTimer = setInterval(() => {
-
-      if (currentHeroSlides.length > 1) {
-        setCurrentSlide((prev) => (prev + 1) % currentHeroSlides.length);
-      }
-
+      setCurrentSlide((curr) => {
+        const next = (curr + 1) % totalSlides;
+        setPrevSlideIdx(curr);
+        return next;
+      });
     }, 5000);
 
     return () => clearInterval(slideTimer);
+  }, [totalSlides, isHovered]);
 
-  }, [currentHeroSlides.length]);
-
-
-
-  const prevSlide = () => {
-
-    setCurrentSlide((prev) => (prev - 1 + currentHeroSlides.length) % currentHeroSlides.length);
-
+  const handleHeroTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    heroTouchStartX.current = e.touches[0]?.clientX ?? null;
+    setIsHovered(true);
   };
 
-
-
-  const nextSlide = () => {
-
-    setCurrentSlide((prev) => (prev + 1) % currentHeroSlides.length);
-
-  };
-
-
-
-  const getSlidePositionClass = (idx: number) => {
-
-    if (idx === currentSlide) {
-
-      return 'left-0 w-full scale-100 z-10 opacity-100';
-
+  const handleHeroTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const startX = heroTouchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null) {
+      const deltaX = startX - endX;
+      if (Math.abs(deltaX) > 40) {
+        if (deltaX > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
     }
+    heroTouchStartX.current = null;
+    setIsHovered(false);
+  };
 
-    return 'left-0 w-full scale-105 z-0 opacity-0 pointer-events-none';
+  const nextIdx = totalSlides > 0 ? (currentSlide + 1) % totalSlides : 0;
+  const prevAdjIdx = totalSlides > 0 ? (currentSlide - 1 + totalSlides) % totalSlides : 0;
 
+  const getSlideLayerClass = (idx: number) => {
+    const isCurrent = idx === currentSlide;
+    const isReady = idx === 0 || Boolean(loadedSlides[idx]);
+    if (isCurrent && isReady) {
+      return 'z-20 opacity-100';
+    }
+    if (idx === prevSlideIdx) {
+      return 'z-10 opacity-100 pointer-events-none';
+    }
+    return 'z-0 opacity-0 pointer-events-none';
   };
 
 
@@ -264,70 +288,108 @@ export default function Home() {
 
     <div className="relative overflow-hidden">
 
-      {/* 1. HERO SLIDER SECTION (Vivanta-inspired 3-slide peeking layout) */}
-      <section className="relative w-full h-[60vh] sm:h-[70vh] md:h-[85vh] lg:h-[90vh] overflow-hidden bg-[#0a0a0a] z-0 flex items-center">
+      {/* 1. HERO SLIDER SECTION (Zero-flicker crossfade & responsive framing) */}
+      <section
+        className="relative w-full h-[54svh] min-h-[320px] max-h-[520px] sm:h-[64vh] sm:max-h-[620px] md:h-[78vh] md:max-h-[780px] lg:h-[88vh] lg:max-h-[900px] xl:h-[90vh] xl:max-h-[940px] overflow-hidden bg-gradient-to-br from-[#21170e] via-[#17110b] to-[#0f0c09] z-0 flex items-center select-none touch-pan-y"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onTouchStart={handleHeroTouchStart}
+        onTouchEnd={handleHeroTouchEnd}
+      >
 
         {/* Slides Container */}
         <div className="relative w-full h-full">
-          {currentHeroSlides.map((slide: string, idx: number) => (
-            <div
-              key={idx}
-              onClick={() => {
-                if (idx !== currentSlide) {
-                  setCurrentSlide(idx);
-                }
-              }}
-              className={`absolute top-0 h-full w-full rounded transition-all duration-700 ease-out shadow-2xl overflow-hidden flex items-center justify-center ${getSlidePositionClass(idx)}`}
-            >
-              {/* Blurred Background to fill space, using next/image for optimization instead of CSS background */}
-              <Image
-                src={slide}
-                alt="Background"
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                className="object-cover opacity-40 blur-3xl pointer-events-none scale-110"
-              />
-              {/* Actual Image with Correct Aspect Ratio */}
-              <Image
-                src={slide}
-                alt="Deity"
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                className="object-cover pointer-events-none z-10"
-              />
+          {currentHeroSlides.map((slide: string, idx: number) => {
+            const shouldMount =
+              idx === 0 ||
+              idx === currentSlide ||
+              idx === prevSlideIdx ||
+              idx === nextIdx ||
+              idx === prevAdjIdx ||
+              Boolean(loadedSlides[idx]);
 
-              {/* Text Overlay for Hero (Removed) */}
+            if (!shouldMount) return null;
 
-              {/* Inset White Outline Border (Reference Image Match) */}
-              <div className="absolute inset-4 sm:inset-6 border border-white/20 pointer-events-none z-30" />
+            return (
+              <div
+                key={slide + idx}
+                className={`absolute inset-0 h-full w-full transition-opacity duration-700 ease-in-out will-change-[opacity] overflow-hidden flex items-center justify-center ${getSlideLayerClass(idx)}`}
+              >
+                {/* Ambient Blurred Background spanning seamlessly behind top navbar */}
+                <Image
+                  src={slide}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  priority={idx === 0}
+                  loading={idx === 0 ? undefined : 'eager'}
+                  quality={55}
+                  sizes="100vw"
+                  className="object-cover opacity-55 blur-xl pointer-events-none scale-105"
+                />
+                {/* Crisp Foreground Image preserving full aspect ratio across all screens */}
+                <Image
+                  src={slide}
+                  alt={`Hare Krishna Movement Dehradun Slide ${idx + 1}`}
+                  fill
+                  priority={idx === 0}
+                  loading={idx === 0 ? undefined : 'eager'}
+                  quality={85}
+                  sizes="100vw"
+                  onLoad={() =>
+                    setLoadedSlides((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
+                  }
+                  className="object-contain object-center pointer-events-none z-10 pt-14 sm:pt-16 md:pt-[74px] pb-7 sm:pb-9 drop-shadow-[0_16px_40px_rgba(0,0,0,0.5)]"
+                />
 
-              {/* Dark overlay gradient for beautiful text readability */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none z-10" />
-            </div>
-          ))}
+                {/* Subtle Inset Frame */}
+                <div className="hidden sm:block absolute inset-4 lg:inset-6 border border-white/15 pointer-events-none z-20" />
+
+                {/* Top + Bottom Scrim for Navbar & Controls Legibility */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/50 pointer-events-none z-10" />
+              </div>
+            );
+          })}
         </div>
 
         {/* Liquid Glass Navigation Left Arrow */}
         <button
+          type="button"
           aria-label="Previous Slide"
           onClick={prevSlide}
-          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full w-10 h-10 sm:w-12 sm:h-12 bg-white/75 hover:bg-white text-gray-800 hover:scale-110 shadow-lg active:scale-95 transition-all duration-300"
+          className="absolute left-2.5 sm:left-5 md:left-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full w-9 h-9 sm:w-11 sm:h-11 bg-white/80 hover:bg-white backdrop-blur-md text-gray-800 hover:scale-110 shadow-lg active:scale-95 transition-all duration-300"
           title="Previous Slide"
         >
-          <ChevronLeft className="w-5 h-5 text-gray-700" />
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800" />
         </button>
 
         {/* Liquid Glass Navigation Right Arrow */}
         <button
+          type="button"
           aria-label="Next Slide"
           onClick={nextSlide}
-          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full w-10 h-10 sm:w-12 sm:h-12 bg-white/75 hover:bg-white text-gray-800 hover:scale-110 shadow-lg active:scale-95 transition-all duration-300"
+          className="absolute right-2.5 sm:right-5 md:right-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full w-9 h-9 sm:w-11 sm:h-11 bg-white/80 hover:bg-white backdrop-blur-md text-gray-800 hover:scale-110 shadow-lg active:scale-95 transition-all duration-300"
           title="Next Slide"
         >
-          <ChevronRight className="w-5 h-5 text-gray-700" />
+          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800" />
         </button>
+
+        {/* Slide Indicators */}
+        <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15">
+          {currentHeroSlides.map((_: string, idx: number) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Go to slide ${idx + 1}`}
+              onClick={() => goToSlide(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                idx === currentSlide
+                  ? 'w-5 sm:w-6 bg-white'
+                  : 'w-1.5 bg-white/45 hover:bg-white/75'
+              }`}
+            />
+          ))}
+        </div>
 
       </section>
 
@@ -354,7 +416,7 @@ export default function Home() {
 
       {/* 2. ABOUT US SECTION (HKM Dehradun) */}
 
-      <section id="about" className="relative w-full bg-[#fbf6f0] overflow-hidden text-gray-800 flex items-center justify-center pt-12 pb-32 md:py-12">
+      <section id="about" className="relative w-full bg-[#fbf6f0] overflow-hidden text-gray-800 flex items-center justify-center py-10 md:py-14">
 
         {/* Subtle decorative background elements */}
 
@@ -365,9 +427,9 @@ export default function Home() {
 
 
         <div className="container mx-auto px-4 sm:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 md:gap-16 lg:gap-20 items-center max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-center max-w-[1200px] mx-auto">
             {/* Left: Circular Video Preview */}
-            <div className="flex justify-center items-center order-2 lg:order-1 relative min-h-[320px] sm:min-h-[500px]">
+            <div className="flex justify-center items-center order-2 lg:order-1 relative min-h-[280px] sm:min-h-[440px]">
               {/* MusicWaves WebGL Background */}
               <div
                 className="absolute pointer-events-none"
@@ -387,7 +449,7 @@ export default function Home() {
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="relative z-10"
               >
-                <div className="w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] md:w-[460px] md:h-[460px] rounded-full overflow-hidden relative group cursor-pointer shadow-2xl"
+                <div className="w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] rounded-full overflow-hidden relative group cursor-pointer shadow-2xl"
                   style={{
                     border: "8px solid white",
                     boxShadow: "0 20px 50px -12px rgba(0,0,0,0.3)",
@@ -410,7 +472,7 @@ export default function Home() {
 
               {/* Play Button */}
               <motion.div
-                className="absolute z-20 bottom-[10%] sm:bottom-16 right-[15%] sm:right-[10%]"
+                className="absolute z-20 bottom-2 right-6 sm:bottom-12 sm:right-[10%]"
               >
                 <button aria-label="Play About Us Video" className="cursor-pointer" onClick={() => setIsVideoModalOpen(true)}>
                   <div className="w-[83px] h-[83px] bg-blue-50 rounded-full relative shadow-[inset_0px_0px_1px_1px_rgba(0,0,0,0.3),_2px_3px_5px_rgba(0,0,0,0.1)] flex items-center justify-center">
@@ -538,8 +600,8 @@ export default function Home() {
                 link: "/ekadashi-seva"
               }
             ].map((seva, index) => (
-              <div key={index} className="bg-white rounded-[40px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-2xl border border-gray-100 transition-shadow duration-300 flex flex-col h-full min-h-[440px] group font-sans">
-                <div className="relative w-full aspect-[16/9] rounded-[32px] overflow-hidden mb-6 shrink-0 bg-[#f8f9fa]">
+              <div key={index} className="bg-white rounded-[28px] sm:rounded-[36px] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-2xl border border-gray-100 transition-shadow duration-300 flex flex-col h-full min-h-0 md:min-h-[420px] group font-sans">
+                <div className="relative w-full aspect-[16/9] rounded-[22px] sm:rounded-[28px] overflow-hidden mb-5 sm:mb-6 shrink-0 bg-[#f8f9fa]">
                   <Image
                     src={seva.image}
                     alt={seva.title}
@@ -766,7 +828,7 @@ export default function Home() {
               <motion.div 
                 layoutId={`blog-${blog.id}`}
                 key={blog.id} 
-                className="relative flex flex-col justify-between rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[6px] border-white group font-card cursor-pointer bg-white min-h-[400px] lg:min-h-[480px]"
+                className="relative flex flex-col justify-between rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[5px] sm:border-[6px] border-white group font-card cursor-pointer bg-white min-h-[340px] sm:min-h-[420px] lg:min-h-[480px]"
                 onClick={() => setSelectedBlog(blog)}
               >
                 <Image 
@@ -778,16 +840,16 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/70 pointer-events-none z-0"></div>
 
-                <div className="relative z-10 flex flex-col justify-between h-full p-8 sm:p-10">
+                <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-10">
                   <div className="mt-2">
-                    <h2 className="text-4xl sm:text-5xl md:text-4xl lg:text-4xl xl:text-5xl font-extrabold uppercase leading-tight tracking-wide text-white drop-shadow-lg transform transition-transform duration-500 translate-y-1 group-hover:translate-y-0">
+                    <h2 className="text-3xl sm:text-5xl md:text-4xl lg:text-4xl xl:text-5xl font-extrabold uppercase leading-tight tracking-wide text-white drop-shadow-lg transform transition-transform duration-500 translate-y-1 group-hover:translate-y-0">
                       {blog.titleLines.map((line, i) => (
                         <span key={i} className="block">{line}</span>
                       ))}
                     </h2>
                   </div>
                   
-                  <div className="mt-16 flex flex-col items-start transform transition-transform duration-500 translate-y-2 group-hover:translate-y-0">
+                  <div className="mt-8 sm:mt-16 flex flex-col items-start transform transition-transform duration-500 translate-y-2 group-hover:translate-y-0">
                     <span className="text-[#ff7a59] font-bold text-[0.85rem] uppercase tracking-[0.15em] block mb-2 drop-shadow-md">
                       {blog.category}
                     </span>
@@ -867,6 +929,14 @@ export default function Home() {
               layoutId={`blog-${selectedBlog.id}`}
               key={`modal-${selectedBlog.id}`}
               className="w-full min-h-screen bg-white relative">
+              <button
+                type="button"
+                aria-label="Close Article"
+                onClick={() => setSelectedBlog(null)}
+                className="fixed top-4 right-4 z-[110] w-10 h-10 rounded-full bg-black/80 text-white flex items-center justify-center shadow-lg hover:bg-black transition-colors"
+              >
+                ✕
+              </button>
               
               <div className="flex flex-col-reverse md:flex-row px-6 lg:max-w-[1200px] mx-auto xl:p-0 gap-6 md:gap-[49px] sm:mt-[120px] mt-[60px] w-full">
                 <div className="flex-1">

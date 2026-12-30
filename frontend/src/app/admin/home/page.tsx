@@ -13,7 +13,7 @@ export default function HomeCmsPage() {
   const defaultHero = [
     '/hero/Ornate Twin Deity Floral Altar.png',
     '/hero/Ornate Floral Temple Shrine Altar.png',
-    '/hero/Warm Satsang Lecture Hall Gathering.png',
+    '/hero/22.jpeg',
     '/hero/Jigyasa and Yoga Outreach Festival Booth.png',
     '/hero/Community Gathering and Spiritual Service.webp',
     '/hero/Social Activities_ Prasadam Distribution.webp',
@@ -23,6 +23,8 @@ export default function HomeCmsPage() {
     '/hero/Social Activities_ Community Performance.png',
     '/hero/Hindu Devotional Lecture with Ornate Shrine.png',
     '/hero/WhatsApp Image 2026-12-29 at 8.03.40 PM.jpeg',
+    '/hero/008.jpeg',
+    '/hero/09.jpeg',
   ];
   const defaultGallery = Array.from({ length: 29 }, (_, i) => `/Photo from Vishwas Murthy(${i + 1}).jpg`);
   
@@ -78,7 +80,7 @@ export default function HomeCmsPage() {
   };
   
   const addHeroImage = () => {
-    if (heroImages.length < 12) {
+    if (heroImages.length < 14) {
       setHeroImages([...heroImages, '']);
     }
   };
