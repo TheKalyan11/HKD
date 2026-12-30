@@ -94,6 +94,9 @@ export default function Home() {
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const heroTouchStartX = useRef<number | null>(null);
+  const heroTouchStartY = useRef<number | null>(null);
+  const heroTouchLastX = useRef<number | null>(null);
+  const heroTouchLastY = useRef<number | null>(null);
 
   const [latestBlogs, setLatestBlogs] = useState<any[]>([]);
 
@@ -242,16 +245,32 @@ export default function Home() {
   }, [totalSlides, isHovered]);
 
   const handleHeroTouchStart = (e: React.TouchEvent<HTMLElement>) => {
-    heroTouchStartX.current = e.touches[0]?.clientX ?? null;
+    const touch = e.touches[0];
+    if (!touch) return;
+    heroTouchStartX.current = touch.clientX;
+    heroTouchStartY.current = touch.clientY;
+    heroTouchLastX.current = touch.clientX;
+    heroTouchLastY.current = touch.clientY;
     setIsHovered(true);
   };
 
-  const handleHeroTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+  const handleHeroTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    heroTouchLastX.current = touch.clientX;
+    heroTouchLastY.current = touch.clientY;
+  };
+
+  const finishHeroTouch = (endX?: number, endY?: number) => {
     const startX = heroTouchStartX.current;
-    const endX = e.changedTouches[0]?.clientX ?? null;
-    if (startX !== null && endX !== null) {
-      const deltaX = startX - endX;
-      if (Math.abs(deltaX) > 40) {
+    const startY = heroTouchStartY.current;
+    const finalX = endX ?? heroTouchLastX.current;
+    const finalY = endY ?? heroTouchLastY.current;
+
+    if (startX !== null && finalX !== null) {
+      const deltaX = startX - finalX;
+      const deltaY = startY !== null && finalY !== null ? Math.abs(startY - finalY) : 0;
+      if (Math.abs(deltaX) > 25 && Math.abs(deltaX) > deltaY * 0.8) {
         if (deltaX > 0) {
           nextSlide();
         } else {
@@ -259,8 +278,21 @@ export default function Home() {
         }
       }
     }
+
     heroTouchStartX.current = null;
+    heroTouchStartY.current = null;
+    heroTouchLastX.current = null;
+    heroTouchLastY.current = null;
     setIsHovered(false);
+  };
+
+  const handleHeroTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const touch = e.changedTouches[0];
+    finishHeroTouch(touch?.clientX, touch?.clientY);
+  };
+
+  const handleHeroTouchCancel = () => {
+    finishHeroTouch();
   };
 
   const nextIdx = totalSlides > 0 ? (currentSlide + 1) % totalSlides : 0;
@@ -294,7 +326,9 @@ export default function Home() {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={handleHeroTouchStart}
+        onTouchMove={handleHeroTouchMove}
         onTouchEnd={handleHeroTouchEnd}
+        onTouchCancel={handleHeroTouchCancel}
       >
 
         {/* Slides Container */}
@@ -310,10 +344,13 @@ export default function Home() {
 
             if (!shouldMount) return null;
 
+            const isPortraitPhoto =
+              slide.includes('22.jpeg') || slide.includes('008.jpeg');
+
             return (
               <div
                 key={slide + idx}
-                className={`absolute inset-0 h-full w-full transition-opacity duration-700 ease-in-out will-change-[opacity] overflow-hidden flex items-center justify-center ${getSlideLayerClass(idx)}`}
+                className={`absolute inset-0 h-full w-full bg-[#120d08] transition-opacity duration-700 ease-in-out will-change-[opacity] overflow-hidden flex items-center justify-center ${getSlideLayerClass(idx)}`}
               >
                 {/* Ambient Blurred Background spanning seamlessly behind top navbar */}
                 <Image
@@ -325,9 +362,9 @@ export default function Home() {
                   loading={idx === 0 ? undefined : 'eager'}
                   quality={55}
                   sizes="100vw"
-                  className="object-cover opacity-55 blur-xl pointer-events-none scale-105"
+                  className="object-cover opacity-60 blur-2xl pointer-events-none scale-110"
                 />
-                {/* Crisp Foreground Image preserving full aspect ratio across all screens */}
+                {/* Crisp Foreground Image: full-bleed on mobile portrait shots, uncropped on all screens */}
                 <Image
                   src={slide}
                   alt={`Hare Krishna Movement Dehradun Slide ${idx + 1}`}
@@ -339,7 +376,11 @@ export default function Home() {
                   onLoad={() =>
                     setLoadedSlides((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
                   }
-                  className="object-contain object-center pointer-events-none z-10 pt-14 sm:pt-16 md:pt-[74px] pb-7 sm:pb-9 drop-shadow-[0_16px_40px_rgba(0,0,0,0.5)]"
+                  className={`pointer-events-none z-10 drop-shadow-[0_16px_40px_rgba(0,0,0,0.5)] ${
+                    isPortraitPhoto
+                      ? 'object-cover object-[center_22%] sm:object-contain sm:object-center'
+                      : 'object-contain object-center'
+                  }`}
                 />
 
                 {/* Subtle Inset Frame */}
@@ -352,30 +393,30 @@ export default function Home() {
           })}
         </div>
 
-        {/* Liquid Glass Navigation Left Arrow */}
+        {/* Liquid Glass Navigation Left Arrow (Desktop & Tablet only; mobile uses touch swipe) */}
         <button
           type="button"
           aria-label="Previous Slide"
           onClick={prevSlide}
-          className="absolute left-2.5 sm:left-5 md:left-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full w-9 h-9 sm:w-11 sm:h-11 bg-white/80 hover:bg-white backdrop-blur-md text-gray-800 hover:scale-110 shadow-lg active:scale-95 transition-all duration-300"
+          className="hidden sm:flex absolute left-5 md:left-6 top-1/2 -translate-y-1/2 z-30 items-center justify-center rounded-full w-11 h-11 md:w-12 md:h-12 bg-white/15 hover:bg-white/25 backdrop-blur-xl backdrop-saturate-150 border border-white/45 ring-1 ring-inset ring-white/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.18),0_8px_24px_rgba(0,0,0,0.28)] hover:scale-110 active:scale-95 transition-all duration-300"
           title="Previous Slide"
         >
-          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800" />
+          <ChevronLeft className="w-5 h-5 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]" />
         </button>
 
-        {/* Liquid Glass Navigation Right Arrow */}
+        {/* Liquid Glass Navigation Right Arrow (Desktop & Tablet only; mobile uses touch swipe) */}
         <button
           type="button"
           aria-label="Next Slide"
           onClick={nextSlide}
-          className="absolute right-2.5 sm:right-5 md:right-6 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full w-9 h-9 sm:w-11 sm:h-11 bg-white/80 hover:bg-white backdrop-blur-md text-gray-800 hover:scale-110 shadow-lg active:scale-95 transition-all duration-300"
+          className="hidden sm:flex absolute right-5 md:right-6 top-1/2 -translate-y-1/2 z-30 items-center justify-center rounded-full w-11 h-11 md:w-12 md:h-12 bg-white/15 hover:bg-white/25 backdrop-blur-xl backdrop-saturate-150 border border-white/45 ring-1 ring-inset ring-white/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),inset_0_-2px_6px_rgba(0,0,0,0.18),0_8px_24px_rgba(0,0,0,0.28)] hover:scale-110 active:scale-95 transition-all duration-300"
           title="Next Slide"
         >
-          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800" />
+          <ChevronRight className="w-5 h-5 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]" />
         </button>
 
         {/* Slide Indicators */}
-        <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15">
+        <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-xl border border-white/25 ring-1 ring-inset ring-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_16px_rgba(0,0,0,0.25)]">
           {currentHeroSlides.map((_: string, idx: number) => (
             <button
               key={idx}
@@ -416,7 +457,7 @@ export default function Home() {
 
       {/* 2. ABOUT US SECTION (HKM Dehradun) */}
 
-      <section id="about" className="relative w-full bg-[#fbf6f0] overflow-hidden text-gray-800 flex items-center justify-center py-10 md:py-14">
+      <section id="about" className="relative w-full bg-[#fbf6f0] overflow-hidden text-gray-800 flex items-center justify-center pt-12 pb-28 sm:pt-14 sm:pb-32 lg:pt-16 lg:pb-28">
 
         {/* Subtle decorative background elements */}
 
@@ -427,18 +468,12 @@ export default function Home() {
 
 
         <div className="container mx-auto px-4 sm:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-center max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 sm:gap-20 lg:gap-20 items-center max-w-[1200px] mx-auto">
             {/* Left: Circular Video Preview */}
-            <div className="flex justify-center items-center order-2 lg:order-1 relative min-h-[280px] sm:min-h-[440px]">
+            <div className="flex justify-center items-center order-2 lg:order-1 relative py-10 sm:py-12 min-h-[260px] sm:min-h-[440px]">
               {/* MusicWaves WebGL Background */}
               <div
-                className="absolute pointer-events-none"
-                style={{
-                  inset: '-100px',
-                  zIndex: 0,
-                  background: 'transparent',
-                  overflow: 'visible',
-                }}
+                className="absolute inset-0 pointer-events-none z-0 bg-transparent flex items-center justify-center overflow-visible"
               >
                 <MusicWaves />
               </div>
@@ -449,7 +484,7 @@ export default function Home() {
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="relative z-10"
               >
-                <div className="w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] rounded-full overflow-hidden relative group cursor-pointer shadow-2xl"
+                <div className="w-[220px] h-[220px] sm:w-[340px] sm:h-[340px] md:w-[400px] md:h-[400px] rounded-full overflow-hidden relative group cursor-pointer shadow-2xl"
                   style={{
                     border: "8px solid white",
                     boxShadow: "0 20px 50px -12px rgba(0,0,0,0.3)",
@@ -472,7 +507,7 @@ export default function Home() {
 
               {/* Play Button */}
               <motion.div
-                className="absolute z-20 bottom-2 right-6 sm:bottom-12 sm:right-[10%]"
+                className="absolute z-20 bottom-6 right-[14%] sm:bottom-12 sm:right-[10%] scale-90 sm:scale-100"
               >
                 <button aria-label="Play About Us Video" className="cursor-pointer" onClick={() => setIsVideoModalOpen(true)}>
                   <div className="w-[83px] h-[83px] bg-blue-50 rounded-full relative shadow-[inset_0px_0px_1px_1px_rgba(0,0,0,0.3),_2px_3px_5px_rgba(0,0,0,0.1)] flex items-center justify-center">
@@ -498,8 +533,8 @@ export default function Home() {
                   <div className="h-px w-12 bg-current lg:hidden"></div>
                 </div>
 
-                <h2 className="text-4xl md:text-5xl font-section-heading text-[#3b2b2f] font-extrabold tracking-tight leading-[1.1] drop-shadow-sm">
-                  Hare Krishna Movement <br className="hidden lg:block" />
+                <h2 className="text-4xl md:text-5xl font-section-heading text-[#3b2b2f] font-extrabold tracking-tight leading-[1.15] pb-2 drop-shadow-sm">
+                  Hare Krishna Movement <br />
                   <span className="text-[#d4af37]">Dehradun</span>
                 </h2>
               </div>

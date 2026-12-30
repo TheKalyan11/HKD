@@ -44,7 +44,7 @@ export default function ExploreTemple() {
               className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-amber-900/90 via-amber-900/20 to-transparent pointer-events-none z-10"></div>
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 flex flex-col justify-end z-20 h-full">
+            <div className="absolute inset-x-0 bottom-0 px-6 pt-6 pb-8 sm:px-10 sm:pt-10 sm:pb-12 flex flex-col justify-end z-20 h-full">
               <h3 className="text-white text-3xl sm:text-4xl font-extrabold tracking-tight drop-shadow-lg transform transition-transform duration-500 translate-y-2 group-hover:translate-y-0 text-center">
                 Hare Krishna Movement Dehradun
               </h3>
