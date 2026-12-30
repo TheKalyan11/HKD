@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function VolunteerBanner() {
   return (
-    <section className="w-full bg-[#faf8f5] relative z-10 py-8 md:py-12">
+    <section className="w-full bg-[#faf8f5] relative z-10 pt-0 pb-6 md:pb-8">
       <div className="px-4 sm:px-6 lg:px-12 max-w-[1400px] mx-auto">
         <div
           className="relative overflow-hidden rounded-[24px] bg-[#072149] text-white shadow-2xl group cursor-pointer flex flex-col justify-end items-center min-h-[320px] sm:min-h-[380px] p-6 sm:p-10"

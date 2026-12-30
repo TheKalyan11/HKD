@@ -6,31 +6,31 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 const faqData = [
   {
     id: 1,
-    question: "Why should I donate to Hare Krishna Movement Dehradun?",
+    question: "Why should I donate to Hare Krishna Movement Dehradun ?",
     answer:
       "Your valuable donations support daily Nitya Seva, grand temple construction, free sanctified Annadana meals to thousands of needy people, cow protection (Gau Seva), and spiritual education for children and youth.",
   },
   {
     id: 2,
-    question: "How can my donation help the temple?",
+    question: "How can my donation help the temple ?",
     answer:
       "Every contribution directly funds essential activities such as deity worship, festival celebrations, distributing hot prasadam, maintaining our Gaushala, and spreading divine Krishna consciousness across Uttarakhand.",
   },
   {
     id: 3,
-    question: "Is 80G Tax Exemption available for my donation?",
+    question: "Is 80G Tax Exemption available for my donation ?",
     answer:
       "Yes! All donations made to Hare Krishna Movement Dehradun are eligible for 80G Tax Exemption under the Income Tax Act. You will receive an official 80G tax-exempt receipt immediately upon donation.",
   },
   {
     id: 4,
-    question: "Where is Hare Krishna Mandir Dehradun located?",
+    question: "Where is Hare Krishna Mandir Dehradun located ?",
     answer:
       "Hare Krishna Mandir is situated in Dehradun, Uttarakhand. You are warmly welcome to visit for daily darshan, mangala aarti, sanctified prasadam, and inspirational spiritual discourses.",
   },
   {
     id: 5,
-    question: "How will I receive the receipt for my online donation?",
+    question: "How will I receive the receipt for my online donation ?",
     answer:
       "Instant digital donation receipts are automatically generated and sent to your registered email address and phone number right after a successful transaction.",
   },
@@ -94,7 +94,7 @@ export default function FaqSection() {
 
   return (
     <section
-      className="bg-[#faf8f5] relative z-10 font-sans overflow-hidden py-14 md:py-20"
+      className="bg-[#faf8f5] relative z-10 font-sans overflow-hidden pt-12 pb-6 md:pt-16 md:pb-8"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}

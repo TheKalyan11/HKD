@@ -194,21 +194,12 @@ export default function VolunteerPage() {
     <div className="bg-[#faf8f5] min-h-screen font-sans overflow-x-hidden relative">
 
       {/* ── HERO SECTION ─────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-12 max-w-[1400px] mx-auto relative z-10 py-8 md:py-12">
-        
-        {/* Decorative Tag & Page Heading */}
-        <div className="flex flex-col items-center text-center mb-8">
-          <div className="flex items-center gap-3 text-[#d4af37] mb-2">
-            <div className="h-px w-10 bg-current"></div>
-            <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">HARE KRISHNA MOVEMENT DEHRADUN</span>
-            <div className="h-px w-10 bg-current"></div>
-          </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#072149] tracking-tight mb-4">
-            Volunteer <span className="text-[#d4af37]">With Us</span>
-          </h1>
-          <p className="text-base sm:text-lg lg:text-xl text-slate-700 font-medium max-w-3xl leading-relaxed">
-            Offer your talents, and heart in the loving service of Sri Sri Krishna Balaram. Support the temple&apos;s spiritual and outreach activities by volunteering and become an instrument in Srila Prabhupada&apos;s mission. Come serve — and be spiritually transformed.
-          </p>
+      <section className="px-4 sm:px-6 lg:px-12 max-w-[1400px] mx-auto relative z-10 py-6 md:py-10">
+        {/* Decorative Tag */}
+        <div className="flex items-center justify-center gap-3 text-[#d4af37] mb-5">
+          <div className="h-px w-10 bg-current"></div>
+          <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">HARE KRISHNA MOVEMENT DEHRADUN</span>
+          <div className="h-px w-10 bg-current"></div>
         </div>
 
         {/* Volunteer Banner */}
@@ -423,7 +414,7 @@ export default function VolunteerPage() {
               <div className="h-px w-10 bg-current"></div>
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
-              Why <span className="text-[#d4af37]">Volunteer?</span>
+              Why <span className="text-[#d4af37]">Volunteer <span className="font-sans">?</span></span>
             </h2>
           </Reveal>
 

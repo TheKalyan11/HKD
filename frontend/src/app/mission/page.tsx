@@ -9,25 +9,14 @@ export default function OurMissionPage() {
   return (
     <div className="w-full bg-[#faf8f5] font-sans">
       {/* ── HERO SECTION ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-8 md:py-12">
+      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-6 md:py-10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-          
           {/* Decorative Tag */}
-          <div className="flex items-center gap-3 text-[#d4af37] mb-2">
+          <div className="flex items-center gap-3 text-[#d4af37] mb-5">
             <div className="h-px w-10 bg-current"></div>
             <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">HARE KRISHNA MOVEMENT DEHRADUN</span>
             <div className="h-px w-10 bg-current"></div>
           </div>
-
-          {/* Page Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#072149] tracking-tight mb-4">
-            Our <span className="text-[#d4af37]">Mission</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="text-[#5c5245] max-w-2xl text-[16px] sm:text-[18px] leading-relaxed font-medium mb-8">
-            Rediscovering real happiness and fulfilling the ultimate goal of human life through spiritual wisdom and divine service.
-          </p>
 
           {/* Hero Banner Card */}
           <div className="w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#eae4d5]">
@@ -36,7 +25,6 @@ export default function OurMissionPage() {
               className="w-full h-auto object-cover max-h-[350px] sm:max-h-[440px] md:max-h-[500px]"
             />
           </div>
-
         </div>
       </section>
 
@@ -46,7 +34,7 @@ export default function OurMissionPage() {
           
           <div className="max-w-none text-[#5c5245] font-sans text-[16px] sm:text-[17px] md:text-[18px] leading-relaxed">
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-6 text-center">
-              What is the mission of human life?
+              What is the mission of human life <span className="font-sans">?</span>
             </h2>
 
             <div className="mb-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
@@ -61,13 +49,13 @@ export default function OurMissionPage() {
             </p>
             
             <p className="mb-8 leading-relaxed font-normal text-[#5c5245] text-[16px] sm:text-[17px] md:text-[18px]">
-              Scriptures inform us that we are spiritual beings, part and parcel of the Supreme Lord Sri Krishna, and by nature we are full of happiness – <em className="text-[#072149] font-medium not-italic">anandamayo &apos;bhyasat</em> (vedanta-sutra). Then, why do we suffer? How do we rediscover the lost happiness and lead a blissful life?
+              Scriptures inform us that we are spiritual beings, part and parcel of the Supreme Lord Sri Krishna, and by nature we are full of happiness – <em className="text-[#072149] font-medium not-italic">anandamayo &apos;bhyasat</em> (vedanta-sutra). Then, why do we suffer ? How do we rediscover the lost happiness and lead a blissful life ?
             </p>
 
             <MissionBook />
 
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-6 mt-10">
-              How does this work?
+              How does this work <span className="font-sans">?</span>
             </h2>
             
             <p className="mb-6 leading-relaxed font-normal text-[#5c5245] text-[16px] sm:text-[17px] md:text-[18px]">

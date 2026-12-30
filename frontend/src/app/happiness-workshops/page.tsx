@@ -58,7 +58,7 @@ const SESSIONS_DATA: SessionItem[] = [
     tagline: "Self Management- The Key to Happiness",
     title: "Manage the MEN within",
     text: [
-      "Once an interviewer asked a candidate for the post of a manager if he can manage a 100 people? The reply was in the affirmative. Next question? Can you wake up at 4am every day?",
+      "Once an interviewer asked a candidate for the post of a manager if he can manage a 100 people ? The reply was in the affirmative. Next question ? Can you wake up at 4am every day ?",
       "No. Not selected.",
       "The interviewer argued that if he cannot manage himself, how can he manage even a dozen people? Manage the men within before you manage other men."
     ],
@@ -92,7 +92,7 @@ const SESSIONS_DATA: SessionItem[] = [
     title: "The fountain head of relationships",
     text: [
       "Amidst all the fleeting relationships that we encounter, one stands out without any deterrence. The relation with the Absolute Truth.",
-      "What is our real relationship with our original source? Why has he created us? How can I revive that sacred relationship?"
+      "What is our real relationship with our original source ? Why has he created us ? How can I revive that sacred relationship ?"
     ],
     image: "/workshops/session-3.png",
     bgAccent: "from-purple-600/10 to-indigo-600/10",
@@ -106,8 +106,8 @@ const SESSIONS_DATA: SessionItem[] = [
     tagline: "Relationships – The Foundation of Happiness",
     title: "The Boat, the breeze and the captain",
     text: [
-      "Without these 3, the boat cannot move. Who are they? Who is driving the boat? What is the wind that is flowing in the same direction as our destination?",
-      "And most importantly, who is the Captain who had to navigate the boat in the right direction despite any deviation?"
+      "Without these 3, the boat cannot move. Who are they ? Who is driving the boat ? What is the wind that is flowing in the same direction as our destination ?",
+      "And most importantly, who is the Captain who had to navigate the boat in the right direction despite any deviation ?"
     ],
     image: "/workshops/session-4.jpg",
     bgAccent: "from-blue-600/10 to-cyan-600/10",
@@ -156,7 +156,7 @@ const SESSIONS_DATA: SessionItem[] = [
     title: "Power of choice",
     text: [
       "Left or Right? You have a choice. Imagine if there was only one direction to go, no choices in our life, how suffocating it will become! Fortunately we have choices to make.",
-      "However, many of the roads we take, we don't know where the road leads to, we simply go because others are going too. What's the right choice for you? How to develop this wisdom?"
+      "However, many of the roads we take, we don't know where the road leads to, we simply go because others are going too. What's the right choice for you ? How to develop this wisdom ?"
     ],
     image: "/workshops/session-7.jpg",
     bgAccent: "from-orange-600/10 to-amber-600/10",
@@ -187,7 +187,7 @@ const SESSIONS_DATA: SessionItem[] = [
     tagline: "Diet for happiness",
     title: "Eat Right look Bright",
     text: [
-      "What happens when you use some 3rd grade cement to build a house? It will collapse pretty soon. Do you know what builds your body?",
+      "What happens when you use some 3rd grade cement to build a house ? It will collapse pretty soon. Do you know what builds your body ?",
       "The food that goes into our system creates our body tissues. What you feed reflects in your persona. Look healthy and bright by understanding the Vedic system of nutrition."
     ],
     image: "/workshops/session-9.jpg",
@@ -203,7 +203,7 @@ const SESSIONS_DATA: SessionItem[] = [
     title: "Food for the soul",
     text: [
       "You are riding a car. Tank is full. You always keep it full. But you have not fed yourself. Although you are hungry, you think that keeping the car tank full is more important. Eventually you die out of starvation.",
-      "We may feed our body with all the sensual necessities. But if the soul is hungry, what's the point in feeding anything else?"
+      "We may feed our body with all the sensual necessities. But if the soul is hungry, what's the point in feeding anything else ?"
     ],
     image: "/workshops/session-10.jpg",
     bgAccent: "from-emerald-600/10 to-cyan-600/10",
@@ -751,7 +751,7 @@ export default function HappinessWorkshopsPage() {
               Transcendent Benefits
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight leading-tight">
-              Why Are These Workshops Different?
+              Why Are These Workshops Different <span className="font-sans">?</span>
             </h2>
             <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
               Most happiness courses only offer surface-level tips. We dive straight into the root cause of stress, desires, and mental exhaustion across all 12 modules by applying the eternal science of Bhagavad Gita.

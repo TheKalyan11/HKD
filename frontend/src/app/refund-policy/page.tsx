@@ -142,7 +142,7 @@ export default function RefundPolicyPage() {
         {/* Contact Box */}
         <div className="mt-8 rounded-2xl border-2 border-[#0f4c81] p-8 text-center">
           <div className="text-4xl mb-3">🙏</div>
-          <h2 className="text-[#0f4c81] font-bold text-xl mb-2">Have Questions?</h2>
+          <h2 className="text-[#0f4c81] font-bold text-xl mb-2">Have Questions <span className="font-sans">?</span></h2>
           <p className="text-gray-600 text-[15px] mb-4 leading-relaxed">
             If you have any questions regarding our refund and cancellation policy, please reach out
             to us. We are happy to assist you.

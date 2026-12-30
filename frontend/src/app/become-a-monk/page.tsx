@@ -2,30 +2,20 @@
 
 import React from 'react';
 import { ArrowRight, BookOpen, Heart, Shield, Quote, GraduationCap, TrendingDown, Home } from 'lucide-react';
+import DateOfBirthPicker from '@/components/DateOfBirthPicker';
 
 export default function BecomeAMonkPage() {
   return (
     <div className="w-full bg-[#faf8f5] font-sans">
       {/* ── HERO SECTION ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-8 md:py-12">
+      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-6 md:py-10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-          
           {/* Decorative Tag */}
-          <div className="flex items-center gap-3 text-[#d4af37] mb-2">
+          <div className="flex items-center gap-3 text-[#d4af37] mb-5">
             <div className="h-px w-10 bg-current"></div>
             <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">HARE KRISHNA MOVEMENT DEHRADUN</span>
             <div className="h-px w-10 bg-current"></div>
           </div>
-
-          {/* Page Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#072149] tracking-tight mb-3">
-            Challenge <span className="text-[#d4af37]">Yourself</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="text-[#5c5245] max-w-2xl text-[16px] sm:text-[18px] leading-relaxed font-medium mb-6">
-            Step away from worldly pursuits, embrace spiritual discipline, and discover profound fulfillment through monastic dedication to Lord Sri Krishna.
-          </p>
 
           {/* Hero Banner Card */}
           <div className="w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#eae4d5]">
@@ -36,7 +26,6 @@ export default function BecomeAMonkPage() {
               className="w-full h-auto object-contain"
             />
           </div>
-
         </div>
       </section>
 
@@ -94,15 +83,15 @@ export default function BecomeAMonkPage() {
                     As he asked about our daily routine, I explained that we usually rise between 3:30 and 4:00 in the morning and spend our day engaged in various forms of devotional service. Before I could continue, he interrupted and exclaimed, <span className="font-bold text-[#072149]">“You must be crazy!”</span> He could not imagine how anyone could be happy waking up so early, especially when he and his colleagues often stayed awake until those hours on weekends enjoying parties and nightlife.
                   </p>
                 </div>
-                <div className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(7,33,73,0.08)] h-[380px] border-4 border-white group">
-                  <img loading="lazy" src="/kik.webp" alt="Monk meditating on Krishna" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(7,33,73,0.08)] aspect-[3/2] w-full border-4 border-white group">
+                  <img loading="lazy" src="/Photo%20from%20Vishwas%20Murthy(3).jpg" alt="Spiritual discourse and wisdom" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
                 </div>
               </div>
 
               {/* Row 2 */}
               <div className="grid md:grid-cols-2 gap-10 items-center">
-                <div className="order-2 md:order-1 relative rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(7,33,73,0.08)] h-[380px] border-4 border-white group">
-                  <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/images/monk2.jpg" alt="Morning prayer" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div className="order-2 md:order-1 relative rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(7,33,73,0.08)] aspect-[3/2] w-full border-4 border-white group">
+                  <img loading="lazy" src="/Photo%20from%20Vishwas%20Murthy(21).jpg" alt="Morning kirtan and prayers" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
                 </div>
                 <div className="order-1 md:order-2">
                   <p>
@@ -127,16 +116,16 @@ export default function BecomeAMonkPage() {
                      <span className="font-bold text-[#072149]">The true source of happiness is not merely celibacy itself.</span> Rather, it is the deep and meaningful relationship with Sri Krishna that brings genuine satisfaction. Early morning prayers, meditation, and devotional practices help strengthen this connection. As one experiences higher spiritual happiness, the attraction to temporary material pleasures gradually diminishes.
                    </p>
                  </div>
-                 <div className="lg:col-span-2 relative rounded-[2rem] overflow-hidden shadow-xl h-[400px] w-full border-4 border-white group transition-transform duration-500">
-                   <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/images/monk3.jpg" alt="Reading scripture" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                 <div className="lg:col-span-2 relative rounded-[2rem] overflow-hidden shadow-xl aspect-[3/2] w-full border-4 border-white group transition-transform duration-500">
+                   <img loading="lazy" src="/Photo%20from%20Vishwas%20Murthy(19).jpg" alt="Early morning prayer and japa meditation" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" />
                  </div>
                </div>
             </div>
 
             {/* Row 3 */}
             <div className="grid md:grid-cols-2 gap-10 items-center">
-              <div className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(7,33,73,0.08)] h-[380px] border-4 border-white group">
-                <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/images/monk5.jpg" alt="Selfless service" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+              <div className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_40px_rgba(7,33,73,0.08)] aspect-[3/4] max-w-md mx-auto w-full border-4 border-white group">
+                <img loading="lazy" src="/Photo%20from%20Vishwas%20Murthy(10).jpg" alt="Selfless deity service" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out" />
               </div>
               <div className="space-y-5">
                 <h3 className="text-2xl md:text-3xl font-extrabold text-[#072149] tracking-tight">
@@ -223,46 +212,56 @@ export default function BecomeAMonkPage() {
             </div>
 
             {/* Daily Activities & Application Form Split Section */}
-            <div className="grid lg:grid-cols-5 gap-10 lg:gap-12 items-start mt-16">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-start mt-16">
               
-              {/* Left Column: Activities List */}
-              <div className="lg:col-span-3 space-y-6">
+              {/* Left Column: 10 Daily Activities Grid */}
+              <div className="lg:col-span-7">
                 <div className="mb-8">
                   <div className="flex items-center gap-3 text-[#d4af37] mb-2">
                     <div className="h-px w-8 bg-current"></div>
                     <span className="uppercase tracking-[0.2em] font-bold text-xs">MONASTIC DISCIPLINE</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#072149] tracking-tight">
-                    What are the <span className="text-[#d4af37]">Daily Activities</span> of a Monk?
-                  </h3>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#072149] tracking-tight">
+                    What are the <span className="text-[#d4af37]">Daily Activities</span> of a Monk <span className="font-sans">?</span>
+                  </h2>
                 </div>
                 
-                <div className="space-y-6 font-sans">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
                   {[
-                    { num: "1", title: "Spreading Krishna Consciousness", text: "Participate in the distribution of spiritual literature such as Bhagavad Gita As It Is, Srimad Bhagavatam, Ramayana, Sri Caitanya Caritamrita, Isopanishad, Upadesamrita, Science of Self-Realization, Mahabharata, Krishna Book, and other devotional publications to help share spiritual knowledge with society." },
-                    { num: "2", title: "Study and Practice the Scriptures", text: "Regularly study the sacred scriptures and imbibe their teachings in your daily life. Over time, develop a thorough understanding and mastery of these spiritual texts." },
-                    { num: "3", title: "Maintain a Disciplined Daily Routine", text: "Retire early at around 8:30 PM and rise early at approximately 3:45 AM to begin the day with spiritual practices and devotional activities." },
-                    { num: "4", title: "Cultivate Personal Cleanliness", text: "Maintain high standards of cleanliness by washing your clothes and utensils, keeping your room tidy, and regularly cleaning common areas such as bathrooms and living spaces." },
-                    { num: "5", title: "Honor Only Krishna Prasadam", text: "Consume only food that has been offered to Lord Krishna. Eating at hotels, restaurants, or roadside stalls is not permitted. The use of tea, coffee, alcohol, cigarettes, and other intoxicants is strictly prohibited." },
-                    { num: "6", title: "Develop a Strong Sense of Responsibility", text: "Understand and faithfully perform your assigned duties. Take ownership of your service and remain accountable for the results of your efforts." },
-                    { num: "7", title: "Utilize Time Wisely", text: "Make the best use of every moment by engaging in chanting the Hare Krishna Maha Mantra, studying spiritual literature, and performing devotional service." },
-                    { num: "8", title: "Learn and Develop New Skills", text: "Acquire practical and devotional skills such as playing the Mridanga, Kartals, and Harmonium, cooking, devotional singing, vehicle driving, and caring for cows." },
-                    { num: "9", title: "Follow the Daily Schedule Strictly", text: "Adhere to the prescribed daily timetable with discipline, sincerity, and consistency." },
-                    { num: "10", title: "Listen, Understand, and Execute Instructions", text: "Develop the ability to carefully hear instructions, understand them properly, and carry them out with dedication and attention to detail." },
+                    { num: "01", title: "Spreading Krishna Consciousness", text: "Distribute spiritual literature such as Bhagavad-gita As It Is, Srimad Bhagavatam, Sri Caitanya Caritamrita, Ramayana, and Mahabharata to share divine wisdom with society." },
+                    { num: "02", title: "Study and Practice Scriptures", text: "Regularly study the sacred Vedic texts and apply their timeless teachings in daily life to cultivate steady spiritual understanding." },
+                    { num: "03", title: "Disciplined Daily Routine", text: "Retire early around 8:30 PM and rise early around 3:45 AM to begin the day with morning prayers, kirtan, and devotional meditation." },
+                    { num: "04", title: "Personal Cleanliness", text: "Maintain high standards of purity by washing your clothes and utensils, keeping your room neat, and helping care for shared temple spaces." },
+                    { num: "05", title: "Honor Only Krishna Prasadam", text: "Partake exclusively of food offered to Lord Krishna. Outside food, tea, coffee, alcohol, and all intoxicants are strictly avoided." },
+                    { num: "06", title: "Sense of Responsibility", text: "Understand and faithfully perform your assigned seva, taking full ownership and accountability for every duty entrusted to you." },
+                    { num: "07", title: "Utilize Time Wisely", text: "Make the best use of every moment through attentive chanting of the Hare Krishna Maha-mantra, scripture reading, and devotional service." },
+                    { num: "08", title: "Develop Devotional Skills", text: "Learn traditional and practical skills such as playing Mridanga, Kartals, and Harmonium, cooking, kirtan singing, driving, and cow care." },
+                    { num: "09", title: "Follow the Daily Schedule", text: "Adhere strictly to the structured temple timetable with sincerity, steadiness, and joyful discipline." },
+                    { num: "10", title: "Listen & Execute Carefully", text: "Develop attentive listening, grasp instructions accurately from mentors, and execute duties with devotion and care." },
                   ].map((act) => (
-                    <div key={act.num} className="bg-white p-5 rounded-2xl border border-[#eae4d5] shadow-2xs">
-                      <h4 className="text-base font-bold text-[#072149] mb-1.5 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-amber-100 text-[#072149] text-xs flex items-center justify-center shrink-0 font-extrabold">{act.num}</span>
+                    <div
+                      key={act.num}
+                      className="group bg-white p-5 rounded-[22px] border border-[#eae4d5] shadow-[0_6px_22px_rgba(7,33,73,0.04)] hover:border-[#d4af37]/80 hover:shadow-[0_12px_30px_rgba(7,33,73,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col h-full"
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span className="w-8 h-8 rounded-full bg-[#faf8f5] border border-[#eae4d5] text-[#072149] group-hover:bg-[#072149] group-hover:text-[#d4af37] group-hover:border-[#072149] text-xs font-extrabold flex items-center justify-center shrink-0 transition-colors duration-300">
+                          {act.num}
+                        </span>
+                        <div className="h-px flex-1 bg-[#eae4d5]/80 group-hover:bg-[#d4af37]/40 transition-colors duration-300" />
+                      </div>
+                      <h3 className="text-[18px] font-heading font-bold text-[#072149] mb-2 leading-snug">
                         {act.title}
-                      </h4>
-                      <p className="text-[#5c5245] leading-relaxed text-sm sm:text-[15px] pl-8">{act.text}</p>
+                      </h3>
+                      <p className="text-[#5c5245] leading-relaxed text-[14px] flex-grow">
+                        {act.text}
+                      </p>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Right Column: Application Form */}
-              <div className="lg:col-span-2 sticky top-32">
+              <div className="lg:col-span-5 lg:sticky lg:top-28">
                 <div className="bg-white rounded-3xl p-8 md:p-10 border border-gray-200 shadow-xl font-sans">
                   <h3 className="text-2xl font-bold text-[#072149] mb-2">Experience Monk Life – Take the 30-Day Challenge</h3>
                   <p className="text-gray-500 mb-8 text-sm">Submit your details below...</p>
@@ -278,8 +277,8 @@ export default function BecomeAMonkPage() {
                       <input type="tel" className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all bg-gray-50 hover:bg-white" required />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Date of Birth *</label>
-                      <input type="date" className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all bg-gray-50 hover:bg-white text-gray-600" required />
+                      <label htmlFor="dob-picker" className="block text-sm font-semibold text-gray-700 mb-2">Date of Birth *</label>
+                      <DateOfBirthPicker id="dob-picker" name="dateOfBirth" required />
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-2">Educational Qualification *</label>
