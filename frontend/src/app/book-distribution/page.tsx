@@ -107,7 +107,7 @@ export default function BookDistributionPage() {
       icon: <SvgGradCap className="w-5 h-5 text-amber-600" />,
       title: "Schools & Colleges",
       desc: "Interactive sessions, storytelling, and discussions help students apply Gita teachings in daily life.",
-      image: "https://hkmdehradun.org/live-site/assets/uploads/gallery/BGBD4.webp",
+      image: "/hero/Warm Satsang Lecture Hall Gathering.png",
       stats: "15,000+ Students",
       action: "Sponsor Books",
     },
@@ -115,7 +115,7 @@ export default function BookDistributionPage() {
       icon: <SvgHandHeart className="w-5 h-5 text-amber-600" />,
       title: "Old Age Homes",
       desc: "Spiritual guidance offering comfort, purpose, and inner peace to senior citizens in our community.",
-      image: "https://hkmdehradun.org/live-site/assets/uploads/gallery/BGBD7.webp",
+      image: "/Photo from Vishwas Murthy(15).jpg",
       stats: "2,500+ Elders Served",
       action: "Sponsor Books",
     },
@@ -123,7 +123,7 @@ export default function BookDistributionPage() {
       icon: <SvgSprout className="w-5 h-5 text-amber-600" />,
       title: "Villages & Rural Areas",
       desc: "Gita satsangs and free book distribution to rural families in need across mountain regions.",
-      image: "https://hkmdehradun.org/live-site/assets/uploads/gallery/BGBD2.webp",
+      image: "/hero/Jigyasa and Yoga Outreach Festival Booth.png",
       stats: "100+ Villages Reached",
       action: "Sponsor Books",
     },
@@ -336,10 +336,15 @@ export default function BookDistributionPage() {
                         <h3 className="text-xl sm:text-2xl font-bold text-[#072149] tracking-tight">
                           {item.title}
                         </h3>
-                        <img loading="lazy" src="https://img.icons8.com/?size=100&id=poVlgAcqxww6&format=png&color=000000" 
-                          alt="Verified Program" 
-                          className="w-5 h-5 shrink-0 object-contain" 
-                        />
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-label="Verified Program"
+                          className="w-5 h-5 shrink-0 text-[#072149]"
+                        >
+                          <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
+                          <path d="M8.5 12.5l2.3 2.3 4.7-5.1" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </div>
 
                       {/* Description */}
@@ -374,22 +379,15 @@ export default function BookDistributionPage() {
       </section>
 
       {/* ── GET INVOLVED ─────────────────────────────── */}
-      <section className="bg-[#faf8f5] relative overflow-hidden py-8 md:py-12">
-        {/* Background Decorative Rings */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-[#072149]/10 rounded-full" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-[#072149]/10 rounded-full" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-[#072149]/10 rounded-full" />
-        </div>
-
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-20 relative z-10">
+      <section className="bg-[#faf8f5] py-8 md:py-12">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16">
           <Reveal className="text-center mb-10">
             <div className="flex items-center justify-center gap-3 text-[#d4af37] mb-2">
               <div className="h-px w-10 bg-current"></div>
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">JOIN THE MISSION</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-4xl md:text-5xl text-[#072149] font-extrabold tracking-tight">
+            <h2 className="text-4xl md:text-5xl text-[#072149] font-extrabold tracking-tight mb-2">
               Get <span className="text-[#d4af37]">Involved</span>
             </h2>
           </Reveal>
@@ -397,65 +395,74 @@ export default function BookDistributionPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: <SvgHeart className="w-6 h-6" />,
+                icon: <SvgHeart className="w-5 h-5" />,
                 title: "Donate",
+                accent: "Support",
+                subtitle: "Logistics & Outreach",
                 desc: "Support book printing, logistics, and outreach programs. Every contribution counts.",
+                tags: ["Book Printing", "Campus Sets", "Outreach Fund"],
                 action: "Donate Now",
                 link: "/donate",
               },
               {
-                icon: <SvgUsers className="w-6 h-6" />,
+                icon: <SvgUsers className="w-5 h-5" />,
                 title: "Volunteer",
+                accent: "With Us",
+                subtitle: "Community Seva",
                 desc: "Help distribute books, organize events, or share knowledge in your local community.",
+                tags: ["Book Distribution", "Event Support", "Satsang Hosting"],
                 action: "Join Us",
                 link: "/volunteer",
               },
               {
-                icon: <SvgShare className="w-6 h-6" />,
-                title: "Spread the Word",
+                icon: <SvgShare className="w-5 h-5" />,
+                title: "Spread",
+                accent: "the Word",
+                subtitle: "Share & Inspire",
                 desc: "Share our mission on social media and inspire others to participate in this noble cause.",
+                tags: ["Social Media", "Student Groups", "Family Circles"],
                 action: "Follow Us",
                 link: "/#social",
               },
             ].map((item, i) => (
               <Reveal key={i} delay={i * 100} className="h-full">
-                <div className="bg-[#f0f9ff] border border-sky-200/80 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(7,33,73,0.06)] hover:shadow-[0_20px_40px_rgba(14,165,233,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col h-full z-[1]">
-                  
-                  {/* macOS Style Window Tools Bar */}
-                  <div className="flex items-center px-4 py-3 bg-[#e0f2fe] border-b border-sky-200/80">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#ff605c] inline-block" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd44] inline-block" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#00ca4e] inline-block" />
-                    </div>
-                    <span className="ml-auto text-[11px] font-mono text-[#072149]/50 uppercase tracking-wider font-semibold">
-                      {item.title}
-                    </span>
-                  </div>
-
-                  {/* Card Content Area */}
-                  <div className="p-6 sm:p-8 flex-grow flex flex-col justify-between">
-                    <div>
-                      <div className="w-14 h-14 rounded-xl bg-[#072149] text-amber-400 flex items-center justify-center mb-5 shadow-sm">
-                        {item.icon}
-                      </div>
-                      <h3 className="text-2xl text-[#072149] mb-3 font-bold tracking-tight">
-                        {item.title}
+                <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-b from-[#f8fafc] via-[#ecfeff]/50 to-[#cffaffe6] p-6 sm:p-7 border border-white/80 shadow-[0_15px_40px_rgba(6,182,212,0.12)] hover:shadow-[0_20px_50px_rgba(6,182,212,0.22)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between h-full group">
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-0.5">
+                      <h3 className="text-2xl font-bold text-[#072149] tracking-tight">
+                        {item.title} <span className="text-[#d4af37]">{item.accent}</span>
                       </h3>
-                      <p className="text-[#5c5245] text-[15px] sm:text-[16px] leading-relaxed mb-6 font-normal">
-                        {item.desc}
-                      </p>
+                      <span className="w-9 h-9 rounded-full bg-white/90 border border-white/90 text-[#072149] flex items-center justify-center shrink-0 shadow-2xs">
+                        {item.icon}
+                      </span>
                     </div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-cyan-800 mb-4">
+                      {item.subtitle}
+                    </p>
 
-                    <Link
-                      href={item.link}
-                      className="inline-flex items-center justify-between w-full bg-[#072149] hover:bg-amber-500 text-white hover:text-[#072149] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 shadow-sm mt-auto group"
-                    >
-                      <span>{item.action}</span>
-                      <SvgArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                    <p className="text-[#5c5245] text-[15px] leading-relaxed mb-5 font-normal">
+                      {item.desc}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-4 py-2 bg-white/90 backdrop-blur-md border border-white/90 text-[#072149] text-sm rounded-full font-bold shadow-2xs"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
+                  <Link
+                    href={item.link}
+                    className="w-full bg-white/90 hover:bg-[#072149] text-[#072149] hover:text-white font-bold py-3.5 px-6 rounded-full border border-white/80 shadow-sm transition-all text-sm flex items-center justify-center gap-2 group/btn mt-4"
+                  >
+                    <span>{item.action}</span>
+                    <SvgArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
               </Reveal>
             ))}

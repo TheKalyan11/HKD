@@ -19,10 +19,10 @@ export default function ExploreTemple() {
         </div>
 
         {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] lg:auto-rows-[200px] gap-5 sm:gap-6 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-auto md:auto-rows-[210px] lg:auto-rows-[200px] gap-4 sm:gap-6 w-full">
           
           {/* Gau Shala */}
-          <div className="relative rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[6px] border-white group col-span-1 lg:col-span-1 lg:row-span-2 row-span-1 bg-white">
+          <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[5px] sm:border-[6px] border-white group col-span-1 lg:col-span-1 lg:row-span-2 row-span-1 min-h-[220px] md:min-h-0 bg-white">
             <Image 
               src="https://pbs.twimg.com/media/FYuBDEzVUAAvfRf.jpg" 
               alt="Gau Shala"
@@ -35,7 +35,7 @@ export default function ExploreTemple() {
           </div>
 
           {/* Hare Krishna Movement Dehradun (Center Large Image) */}
-          <div className="relative rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[6px] border-white group col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-2 row-span-2 bg-white">
+          <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[5px] sm:border-[6px] border-white group col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-2 row-span-1 md:row-span-2 min-h-[300px] sm:min-h-[360px] md:min-h-0 bg-white">
             <Image 
               src="/Photo%20from%20Vishwas%20Murthy%20(2).jpg" 
               alt="Hare Krishna Movement Dehradun" 
@@ -52,7 +52,7 @@ export default function ExploreTemple() {
           </div>
 
           {/* Hare Krishna Gifts */}
-          <div className="relative rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[6px] border-white group col-span-1 lg:col-span-1 lg:row-span-2 row-span-1 bg-white">
+          <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[5px] sm:border-[6px] border-white group col-span-1 lg:col-span-1 lg:row-span-2 row-span-1 min-h-[220px] md:min-h-0 bg-white">
             <Image 
               src="/image_925ffe24.webp" 
               alt="Hare Krishna Gifts" 
@@ -65,7 +65,7 @@ export default function ExploreTemple() {
           </div>
 
           {/* Vrindavan Garden */}
-          <div className="relative rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[6px] border-white group col-span-1 lg:col-span-1 lg:row-span-1 row-span-1 bg-white">
+          <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-[5px] sm:border-[6px] border-white group col-span-1 lg:col-span-1 lg:row-span-1 row-span-1 min-h-[200px] md:min-h-0 bg-white">
             <Image 
               src="/Vrn1.jpg" 
               alt="Vrindavan Garden" 
@@ -77,9 +77,9 @@ export default function ExploreTemple() {
           </div>
 
           {/* Dinning Options (Full width amber card) */}
-          <div className="relative rounded-[32px] overflow-hidden shadow-[0_12px_40px_rgb(251,191,36,0.15)] border-[6px] border-white group col-span-1 md:col-span-2 lg:col-span-3 lg:row-span-1 row-span-1 bg-gradient-to-br from-amber-400 to-amber-600 p-6 sm:p-10 flex flex-col justify-center text-white">
+          <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_12px_40px_rgb(251,191,36,0.15)] border-[5px] sm:border-[6px] border-white group col-span-1 md:col-span-2 lg:col-span-3 lg:row-span-1 row-span-1 bg-gradient-to-br from-amber-400 to-amber-600 p-5 sm:p-8 lg:p-10 flex flex-col justify-center text-white min-h-[190px] md:min-h-0">
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
               <div className="relative w-[72px] h-[72px] shrink-0 rounded-full overflow-hidden border-2 border-white/60 shadow-lg transform transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 bg-amber-500">
                 <Image
                   src="/dining-icon.webp"

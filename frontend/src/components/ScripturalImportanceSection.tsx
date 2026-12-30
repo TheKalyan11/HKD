@@ -126,35 +126,35 @@ export default function ScripturalImportanceSection() {
         </div>
 
         {/* Carousel Container */}
-        <div className="relative group px-2 sm:px-6">
+        <div className="relative group px-1 sm:px-6">
           {/* Left Arrow Button */}
           <button
             onClick={scrollLeft}
             aria-label="Previous Slide"
-            className="absolute -left-2 sm:left-0 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-[#072149] hover:bg-[#0c4a8a] text-white shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
+            className="absolute left-1 sm:left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#072149] hover:bg-[#0c4a8a] text-white shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           {/* Right Arrow Button */}
           <button
             onClick={scrollRight}
             aria-label="Next Slide"
-            className="absolute -right-2 sm:right-0 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-[#072149] hover:bg-[#0c4a8a] text-white shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
+            className="absolute right-1 sm:right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#072149] hover:bg-[#0c4a8a] text-white shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           {/* Scrollable Track */}
           <div
             ref={scrollRef}
-            className="flex gap-6 overflow-x-auto overflow-y-hidden py-4 px-2 select-none"
+            className="flex gap-4 sm:gap-6 overflow-x-auto overflow-y-hidden py-4 px-2 select-none"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {scripturalCards.map((card) => (
               <div
                 key={card.id}
-                className="w-[340px] sm:w-[400px] md:w-[420px] h-auto min-h-[560px] shrink-0 bg-white rounded-[24px] overflow-hidden border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_40px_rgb(7,33,73,0.08)] transition-all duration-300 flex flex-col relative font-sans group/card"
+                className="w-[285px] sm:w-[380px] md:w-[420px] h-auto min-h-[460px] sm:min-h-[540px] shrink-0 bg-white rounded-[24px] overflow-hidden border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_40px_rgb(7,33,73,0.08)] transition-all duration-300 flex flex-col relative font-sans group/card"
               >
                 {/* Card Image Container */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 shrink-0">

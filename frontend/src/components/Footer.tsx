@@ -151,10 +151,10 @@ export function Footer() {
                 <span className="block text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#d4af37] mb-1.5">
                   Phone &amp; Contacts
                 </span>
-                <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[16px]">
+                <div className="grid grid-cols-[auto_1fr] gap-x-3 sm:gap-x-4 gap-y-1 text-[14.5px] sm:text-[16px]">
                   {CONTACT_NUMBERS.map((contact, index) => (
                     <React.Fragment key={index}>
-                      <span className="font-medium text-[#4a4a4a] whitespace-nowrap">{contact.name}:</span>
+                      <span className="font-medium text-[#4a4a4a] sm:whitespace-nowrap">{contact.name}:</span>
                       <a
                         href={`tel:${contact.unformatted}`}
                         className="font-semibold text-[#072149] hover:text-[#0B5DB7] transition-colors whitespace-nowrap"
@@ -164,10 +164,10 @@ export function Footer() {
                     </React.Fragment>
                   ))}
 
-                  <span className="font-medium text-[#4a4a4a] pt-0.5 whitespace-nowrap">Email:</span>
+                  <span className="font-medium text-[#4a4a4a] pt-0.5 sm:whitespace-nowrap">Email:</span>
                   <a
                     href={`mailto:${EMAIL_ADDRESS}`}
-                    className="font-semibold text-[#072149] hover:text-[#0B5DB7] transition-colors pt-0.5 whitespace-nowrap"
+                    className="font-semibold text-[#072149] hover:text-[#0B5DB7] transition-colors pt-0.5 break-all sm:break-normal sm:whitespace-nowrap"
                   >
                     {EMAIL_ADDRESS}
                   </a>

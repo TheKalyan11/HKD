@@ -265,7 +265,7 @@ router.get('/pages/:pageId', async (req, res) => {
         heroSlides: [
           '/hero/Ornate Twin Deity Floral Altar.png',
           '/hero/Ornate Floral Temple Shrine Altar.png',
-          '/hero/Warm Satsang Lecture Hall Gathering.png',
+          '/hero/22.jpeg',
           '/hero/Jigyasa and Yoga Outreach Festival Booth.png',
           '/hero/Community Gathering and Spiritual Service.webp',
           '/hero/Social Activities_ Prasadam Distribution.webp',
@@ -275,6 +275,8 @@ router.get('/pages/:pageId', async (req, res) => {
           '/hero/Social Activities_ Community Performance.png',
           '/hero/Hindu Devotional Lecture with Ornate Shrine.png',
           '/hero/WhatsApp Image 2026-12-29 at 8.03.40 PM.jpeg',
+          '/hero/008.jpeg',
+          '/hero/09.jpeg',
         ],
         dailyDarshan: { imageUrl: '/h2.webp', date: new Date().toISOString() },
         templeGallery: []
