@@ -643,8 +643,8 @@ button.learn-more:hover .button-text {
   transform: scale(1.2) translateY(0px);
 }
 .toggle-cont {
-  width: 60px;
-  height: 30px;
+  width: 54px;
+  height: 26px;
   border-radius: 9999px;
 }
 .toggle-cont .toggle-input { display: none; }
@@ -652,7 +652,7 @@ button.learn-more:hover .button-text {
   cursor: pointer;
   position: relative;
   display: inline-block;
-  padding: 4px;
+  padding: 3px;
   width: 100%;
   height: 100%;
   background: #272727;
@@ -662,7 +662,7 @@ button.learn-more:hover .button-text {
 }
 .toggle-cont .toggle-label .cont-label-play {
   position: relative;
-  width: 30px;
+  width: 26px;
   aspect-ratio: 1 / 1;
   background: #5e5e5e;
   border-radius: 9999px;
@@ -670,7 +670,7 @@ button.learn-more:hover .button-text {
 }
 .toggle-cont .toggle-input:checked + .toggle-label .cont-label-play {
   background: #f43f5e;
-  transform: translateX(30px);
+  transform: translateX(28px);
 }
 .toggle-cont .toggle-label .label-play {
   position: absolute;
@@ -678,7 +678,7 @@ button.learn-more:hover .button-text {
   left: 50%;
   transform: translate(-50%, -50%);
   display: inline-block;
-  width: 14px;
+  width: 12px;
   aspect-ratio: 1 / 1;
   background: #fefefe;
   border-radius: 2px;
@@ -686,7 +686,7 @@ button.learn-more:hover .button-text {
   transition: all 0.5s cubic-bezier(1, 0, 0, 1);
 }
 .toggle-cont .toggle-input:checked + .toggle-label .label-play {
-  width: 12px;
+  width: 10px;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 

@@ -129,25 +129,14 @@ export default function OurObjectivesPage() {
       </div>
 
       {/* ── HERO SECTION ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-8 md:py-12">
+      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-6 md:py-10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-          
           {/* Decorative Tag */}
-          <div className="flex items-center gap-3 text-[#d4af37] mb-2">
+          <div className="flex items-center gap-3 text-[#d4af37] mb-5">
             <div className="h-px w-10 bg-current"></div>
             <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">HARE KRISHNA MOVEMENT DEHRADUN</span>
             <div className="h-px w-10 bg-current"></div>
           </div>
-
-          {/* Page Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#072149] tracking-tight mb-4">
-            Our <span className="text-[#d4af37]">Objectives</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="text-[#5c5245] max-w-2xl text-[16px] sm:text-[18px] leading-relaxed font-medium mb-8">
-            Guiding principles and core spiritual objectives dedicated to propagating Krishna consciousness and uplifting human society.
-          </p>
 
           {/* Hero Banner Card */}
           <div className="w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#eae4d5]">
@@ -156,7 +145,6 @@ export default function OurObjectivesPage() {
               className="w-full h-auto object-cover max-h-[350px] sm:max-h-[440px] md:max-h-[500px]"
             />
           </div>
-
         </div>
       </section>
 

@@ -53,7 +53,7 @@ const KNOWLEDGE_BASE: {
       "good afternoon",
     ],
     answer:
-      "Hare Krishna! Welcome to Hare Krishna Movement Dehradun. How may I assist your spiritual journey or seva today?",
+      "Hare Krishna! Welcome to Hare Krishna Movement Dehradun. How may I assist your spiritual journey or seva today ?",
     links: [
       { label: "Contact Info", query: "Contact Info" },
       { label: "Gau Seva", href: "/gau-seva" },
@@ -909,7 +909,7 @@ Answer concise, warm, and uplifting responses (2-4 sentences) based on Srila Pra
     } catch (e) {
       console.error("AI API call error:", e);
     }
-    return "Hare Krishna! Thank you for reaching out to Hare Krishna Movement Dehradun. How may we assist your spiritual journey or seva today?";
+    return "Hare Krishna! Thank you for reaching out to Hare Krishna Movement Dehradun. How may we assist your spiritual journey or seva today ?";
   };
 
   const handleSendMessage = async (raw?: string) => {
@@ -1101,7 +1101,7 @@ Answer concise, warm, and uplifting responses (2-4 sentences) based on Srila Pra
                   <div className="cb-welcome-orb">
                     <OrbCanvas />
                   </div>
-                  <h2>What can I help with?</h2>
+                  <h2>What can I help with ?</h2>
                   <p>{messages[0].text}</p>
                   {renderLinks(messages[0].links)}
                 </div>

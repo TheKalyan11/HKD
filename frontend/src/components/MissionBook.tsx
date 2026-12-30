@@ -2,58 +2,148 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, BookOpen, Heart, ChevronRight, ChevronLeft } from "lucide-react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
+
+const PRINCIPLES = [
+  {
+    num: "01",
+    title: "Chant the Holy Names",
+    desc: "Chant the Hare Krishna maha-mantra every day to cleanse the mirror of the heart.",
+  },
+  {
+    num: "02",
+    title: "Read Srimad Bhagavatam",
+    desc: "Read the spotless purana that glorifies the Supreme Lord, destroying all inauspicious things in the heart.",
+  },
+  {
+    num: "03",
+    title: "Honor Prasadam",
+    desc: "Honor the food sanctified by offering to the Supreme Lord, preventing further sinful reactions.",
+  },
+];
 
 export default function MissionBook() {
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <div className="w-full max-w-4xl mx-auto my-8 md:my-16 flex justify-center items-center perspective-[2000px]">
-      
-      {/* Book Container */}
-      <div className="relative w-full aspect-[4/3] sm:aspect-[2/1] md:aspect-[5/3] bg-[#e0d5c1] rounded-r-2xl rounded-l-2xl shadow-2xl flex border-4 md:border-8 border-[#5c4033]">
-        
-        {/* Spine */}
-        <div className="absolute left-1/2 top-0 bottom-0 w-4 md:w-8 -ml-2 md:-ml-4 bg-gradient-to-r from-[#4a332a] via-[#6d4c41] to-[#4a332a] z-50 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]" />
+    <div className="w-full max-w-4xl mx-auto my-8 md:my-16 flex justify-center items-center md:perspective-[2000px]">
+      {/* ── MOBILE VIEW (Clean readable single-book layout, no images) ── */}
+      <div
+        onClick={() => setIsFlipped((prev) => !prev)}
+        className="md:hidden w-full bg-[#fdfbf7] rounded-2xl border-4 border-[#5c4033] shadow-xl relative overflow-hidden p-6 sm:p-8 cursor-pointer"
+      >
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+        {/* Subtle left book-binding bar */}
+        <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-gradient-to-r from-[#4a332a] via-[#6d4c41] to-[#4a332a]/40" />
 
-        {/* Left Side (Back of Cover / Static Page 1 & 2) */}
-        <div className="w-1/2 h-full bg-[#fdfbf7] rounded-l-xl relative overflow-hidden p-3 sm:p-4 md:p-8 flex flex-col justify-center">
-          {/* Background Texture */}
+        <div className="relative z-10 pl-2">
+          {!isFlipped ? (
+            <div className="text-center py-2">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#d4af37] mb-3">
+                The Core Principles
+              </span>
+              <p className="text-[15px] sm:text-base leading-relaxed text-gray-800 font-medium mb-6">
+                Srila Prabhupada, our beloved spiritual master and the founder-acharya of the worldwide Hare Krishna Movement has blessed us with this opportunity for a happy and peaceful life. We just have to practice the following principles:
+              </p>
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-orange-600 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-orange-50 border border-orange-200/80"
+              >
+                <span>Turn Page</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-5">
+              <div className="text-center border-b border-[#e8dfd0] pb-3">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#d4af37]">
+                  The Core Principles
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                {PRINCIPLES.map((item) => (
+                  <div
+                    key={item.num}
+                    className="bg-white/75 rounded-xl p-4 border border-[#eae4d5] shadow-2xs"
+                  >
+                    <div className="flex items-center gap-2.5 mb-1.5">
+                      <span className="text-xs font-extrabold text-[#d4af37] tracking-wider">
+                        {item.num}
+                      </span>
+                      <h3 className="text-lg font-heading font-bold text-[#072149] leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-gray-700 text-sm leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2 flex justify-center">
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1.5 text-orange-600 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-orange-50 border border-orange-200/80"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Previous Page</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ── DESKTOP VIEW (2-Page Interactive Flip Book, no images) ── */}
+      <div
+        className="hidden md:flex relative w-full aspect-[5/3] bg-[#e0d5c1] rounded-r-2xl rounded-l-2xl shadow-2xl border-8 border-[#5c4033]"
+        style={{ perspective: "2000px" }}
+      >
+        {/* Spine */}
+        <div className="absolute left-1/2 top-0 bottom-0 w-8 -ml-4 bg-gradient-to-r from-[#4a332a] via-[#6d4c41] to-[#4a332a] z-50 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]" />
+
+        {/* Left Static Page (Always Title Cover underneath flipped leaf) */}
+        <div className="w-1/2 h-full bg-[#fdfbf7] rounded-l-xl relative overflow-hidden p-8 lg:p-10 flex flex-col justify-center">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]" />
-          
-          <div className="relative z-10 text-center">
-            {isFlipped ? (
-              // Page 2 Content: Chant
-              <div className="animate-fade-in">
-                <div className="w-12 h-12 md:w-24 md:h-24 rounded-full overflow-hidden mx-auto mb-2 md:mb-6 shadow-lg border-2 md:border-4 border-white">
-                  <img loading="lazy" src="/monk2.webp" alt="Chanting" className="w-full h-full object-cover" />
-                </div>
-                <h3 className="text-sm md:text-2xl font-serif font-bold text-[#072149] mb-1 md:mb-4">Chant the Holy Names</h3>
-                <p className="text-gray-700 text-[10px] md:text-lg leading-snug md:leading-relaxed">
-                  Chant the Hare Krishna maha-mantra every day to cleanse the mirror of the heart.
-                </p>
-              </div>
-            ) : (
-              // Empty left side or title
-              <div className="opacity-50">
-                <img loading="lazy" src="/logo-dehradun.webp" alt="Logo" className="w-16 md:w-32 mx-auto mb-2 md:mb-4 grayscale opacity-20 mix-blend-multiply" />
-                <p className="font-serif text-sm md:text-2xl text-gray-400">The Core Principles</p>
-              </div>
-            )}
+
+          <div className="relative z-10 text-center px-2">
+            <div className="w-12 h-0.5 bg-[#d4af37]/50 mx-auto mb-5" />
+            <p className="font-heading text-2xl lg:text-3xl font-bold text-[#072149]/65 tracking-tight">
+              The Core Principles
+            </p>
+            <div className="w-12 h-0.5 bg-[#d4af37]/50 mx-auto mt-5" />
           </div>
         </div>
 
-        {/* Right Side (Base Page 4: Honor Prasadam) */}
-        <div className="w-1/2 h-full bg-[#fdfbf7] rounded-r-xl relative overflow-hidden p-3 sm:p-4 md:p-8 flex flex-col justify-center">
+        {/* Right Static Page (Revealed when flipped: Principles 02 & 03) */}
+        <div className="w-1/2 h-full bg-[#fdfbf7] rounded-r-xl relative overflow-hidden p-8 lg:p-10 flex flex-col justify-center">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="relative z-10 text-center">
-             <div className="w-12 h-12 md:w-24 md:h-24 rounded-full overflow-hidden mx-auto mb-2 md:mb-6 shadow-lg border-2 md:border-4 border-white">
-                <img loading="lazy" src="https://hkmdehradun.org/live-site/assets/12/khichdi-2.png" alt="Honor Prasadam" className="w-full h-full object-cover bg-white" />
-              </div>
-              <h3 className="text-sm md:text-2xl font-serif font-bold text-[#072149] mb-1 md:mb-4">Honor Prasadam</h3>
-              <p className="text-gray-700 text-[10px] md:text-lg leading-snug md:leading-relaxed">
-                Honor the food sanctified by offering to the Supreme Lord, preventing further sinful reactions.
+          <div className="relative z-10 space-y-6 px-2">
+            <div className="text-center border-b border-[#e8dfd0] pb-5">
+              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-[#d4af37] mb-2">
+                Principle {PRINCIPLES[1].num}
+              </span>
+              <h3 className="text-xl lg:text-2xl font-heading font-bold text-[#072149] mb-2">
+                {PRINCIPLES[1].title}
+              </h3>
+              <p className="text-gray-700 text-sm lg:text-base leading-relaxed">
+                {PRINCIPLES[1].desc}
               </p>
+            </div>
+
+            <div className="text-center">
+              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-[#d4af37] mb-2">
+                Principle {PRINCIPLES[2].num}
+              </span>
+              <h3 className="text-xl lg:text-2xl font-heading font-bold text-[#072149] mb-2">
+                {PRINCIPLES[2].title}
+              </h3>
+              <p className="text-gray-700 text-sm lg:text-base leading-relaxed">
+                {PRINCIPLES[2].desc}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -65,50 +155,51 @@ export default function MissionBook() {
           transition={{ duration: 0.8, ease: "easeInOut" }}
           onClick={() => setIsFlipped(!isFlipped)}
         >
-          {/* Front of flipping page (Page 1: Intro) */}
-          <div 
-            className="absolute inset-0 bg-[#fdfbf7] rounded-r-xl p-3 sm:p-4 md:p-8 flex flex-col justify-center border-l border-black/10 shadow-[-10px_0_20px_rgba(0,0,0,0.1)] backface-hidden"
+          {/* Front of flipping page (Intro + Turn Page) */}
+          <div
+            className="absolute inset-0 bg-[#fdfbf7] rounded-r-xl p-8 lg:p-10 flex flex-col justify-center border-l border-black/10 shadow-[-10px_0_20px_rgba(0,0,0,0.1)]"
             style={{ backfaceVisibility: "hidden" }}
           >
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]" />
-            <div className="relative z-10">
-              <p className="text-[10px] sm:text-xs md:text-xl leading-snug md:leading-relaxed text-gray-900 font-medium text-center">
+            <div className="relative z-10 px-2">
+              <p className="text-lg lg:text-xl leading-relaxed text-gray-900 font-medium text-center">
                 Srila Prabhupada, our beloved spiritual master and the founder-acharya of the worldwide Hare Krishna Movement has blessed us with this opportunity for a happy and peaceful life. We just have to practice the following principles:
               </p>
-              <div className="mt-2 md:mt-8 flex justify-center animate-bounce">
-                <div className="text-orange-500 flex items-center gap-1 md:gap-2 text-[8px] md:text-sm font-bold uppercase tracking-wider">
-                  Turn Page <ChevronRight className="w-3 h-3 md:w-5 md:h-5" />
+              <div className="mt-8 flex justify-center animate-bounce">
+                <div className="text-orange-500 flex items-center gap-2 text-sm font-bold uppercase tracking-wider">
+                  Turn Page <ChevronRight className="w-5 h-5" />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Back of flipping page (Page 3: Read Srimad Bhagavatam) */}
-          <div 
-            className="absolute inset-0 bg-[#fdfbf7] rounded-l-xl p-3 sm:p-4 md:p-8 flex flex-col justify-center border-r border-black/10 shadow-[10px_0_20px_rgba(0,0,0,0.1)] backface-hidden"
-            style={{ 
+          {/* Back of flipping page (Lands cleanly on Left Half when flipped: Principle 01 Chant the Holy Names) */}
+          <div
+            className="absolute inset-0 bg-[#fdfbf7] rounded-l-xl p-8 lg:p-10 flex flex-col justify-center border-r border-black/10 shadow-[10px_0_20px_rgba(0,0,0,0.1)]"
+            style={{
               backfaceVisibility: "hidden",
-              transform: "rotateY(180deg)" 
+              transform: "rotateY(180deg)",
             }}
           >
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]" />
-            <div className="relative z-10 text-center">
-              <div className="w-12 h-12 md:w-24 md:h-24 rounded-full overflow-hidden mx-auto mb-2 md:mb-6 shadow-lg border-2 md:border-4 border-white">
-                <img loading="lazy" src="/gita-cover.webp" alt="Read Srimad Bhagavatam" className="w-full h-full object-cover" />
-              </div>
-              <h3 className="text-sm md:text-2xl font-serif font-bold text-[#072149] mb-1 md:mb-4">Read Srimad Bhagavatam</h3>
-              <p className="text-gray-700 text-[10px] md:text-lg leading-snug md:leading-relaxed">
-                Read the spotless purana that glorifies the Supreme Lord, destroying all inauspicious things in the heart.
+            <div className="relative z-10 text-center px-2">
+              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-[#d4af37] mb-3">
+                Principle {PRINCIPLES[0].num}
+              </span>
+              <h3 className="text-2xl lg:text-3xl font-heading font-bold text-[#072149] mb-4">
+                {PRINCIPLES[0].title}
+              </h3>
+              <p className="text-gray-700 text-base lg:text-lg leading-relaxed">
+                {PRINCIPLES[0].desc}
               </p>
-              <div className="mt-2 md:mt-8 flex justify-center">
-                <div className="text-orange-500 flex items-center gap-1 md:gap-2 text-[8px] md:text-sm font-bold uppercase tracking-wider">
-                  <ChevronLeft className="w-3 h-3 md:w-5 md:h-5" /> Previous Page
+              <div className="mt-8 flex justify-center">
+                <div className="text-orange-500 flex items-center gap-2 text-sm font-bold uppercase tracking-wider">
+                  <ChevronLeft className="w-5 h-5" /> Previous Page
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
-
       </div>
     </div>
   );

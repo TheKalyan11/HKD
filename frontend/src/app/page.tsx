@@ -88,6 +88,7 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlideIdx, setPrevSlideIdx] = useState(0);
   const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({ 0: true });
+  const [preloadAllSlides, setPreloadAllSlides] = useState(false);
 
   const [isHovered, setIsHovered] = useState(false);
 
@@ -229,7 +230,13 @@ export default function Home() {
     goToSlide(currentSlide + 1);
   }, [currentSlide, goToSlide]);
 
-  // Preload upcoming & wrap-around slides smoothly in background
+  // Preload all hero slides right after initial paint so arrow/swipe clicks feel instant
+  useEffect(() => {
+    const t = setTimeout(() => setPreloadAllSlides(true), 150);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Auto-advance slides cleanly every 5s when not hovered
   useEffect(() => {
     if (isHovered || totalSlides <= 1) return;
 
@@ -335,6 +342,7 @@ export default function Home() {
         <div className="relative w-full h-full">
           {currentHeroSlides.map((slide: string, idx: number) => {
             const shouldMount =
+              preloadAllSlides ||
               idx === 0 ||
               idx === currentSlide ||
               idx === prevSlideIdx ||
@@ -350,7 +358,7 @@ export default function Home() {
             return (
               <div
                 key={slide + idx}
-                className={`absolute inset-0 h-full w-full bg-[#120d08] transition-opacity duration-700 ease-in-out will-change-[opacity] overflow-hidden flex items-center justify-center ${getSlideLayerClass(idx)}`}
+                className={`absolute inset-0 h-full w-full bg-[#120d08] transition-opacity duration-300 ease-out will-change-[opacity] overflow-hidden flex items-center justify-center ${getSlideLayerClass(idx)}`}
               >
                 {/* Ambient Blurred Background spanning seamlessly behind top navbar */}
                 <Image
@@ -360,8 +368,8 @@ export default function Home() {
                   fill
                   priority={idx === 0}
                   loading={idx === 0 ? undefined : 'eager'}
-                  quality={55}
-                  sizes="100vw"
+                  quality={25}
+                  sizes="15vw"
                   className="object-cover opacity-60 blur-2xl pointer-events-none scale-110"
                 />
                 {/* Crisp Foreground Image: full-bleed on mobile portrait shots, uncropped on all screens */}
@@ -371,7 +379,8 @@ export default function Home() {
                   fill
                   priority={idx === 0}
                   loading={idx === 0 ? undefined : 'eager'}
-                  quality={85}
+                  decoding="sync"
+                  quality={80}
                   sizes="100vw"
                   onLoad={() =>
                     setLoadedSlides((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
@@ -612,7 +621,7 @@ export default function Home() {
             {[
               {
                 title: "Gau Seva",
-                image: "/gavseva%20cover.png",
+                image: "/Gau-Seva%20Cow%20Care%20Banner.webp",
                 desc: "Support Hare Krishna Movement Dehradun's Gaushala and be a part of this noble mission. Your contribution helps provide daily cow care, feeding, and shelter.",
                 link: "/gau-seva"
               },

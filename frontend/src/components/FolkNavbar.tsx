@@ -51,9 +51,15 @@ export default function FolkNavbar() {
                   <div key={item.label} className="relative py-2 flex items-center">
                     <Link
                       href={item.href}
-                      className="btn-custom-donate !m-0 !px-4 !py-1.5 !text-[14px]"
+                      className="bg-white border border-gray-200 shadow-sm text-center w-52 lg:w-56 rounded-2xl h-12 relative text-black text-base font-semibold group flex items-center justify-center overflow-hidden"
                     >
-                      ← {item.label}
+                      <div className="bg-green-400 rounded-xl h-10 w-11 flex items-center justify-center absolute left-1 top-1 group-hover:w-[calc(100%-8px)] z-10 transition-all duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" height="22px" width="22px">
+                          <path d="M224 480h640a32 32 0 1 1 0 64H224a32 32 0 0 1 0-64z" fill="#000000" />
+                          <path d="m237.248 512 265.408 265.344a32 32 0 0 1-45.312 45.312l-288-288a32 32 0 0 1 0-45.312l288-288a32 32 0 1 1 45.312 45.312L237.248 512z" fill="#000000" />
+                        </svg>
+                      </div>
+                      <span className="translate-x-4 whitespace-nowrap">{item.label}</span>
                     </Link>
                   </div>
                 );
@@ -125,9 +131,15 @@ export default function FolkNavbar() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="btn-custom-donate !m-0 w-full text-center"
+                    className="bg-white border border-gray-200 shadow-sm text-center w-full rounded-2xl h-12 relative text-black text-base font-semibold group flex items-center justify-center overflow-hidden"
                   >
-                    ← {item.label}
+                    <div className="bg-green-400 rounded-xl h-10 w-12 flex items-center justify-center absolute left-1 top-1 group-hover:w-[calc(100%-8px)] z-10 transition-all duration-500">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" height="22px" width="22px">
+                        <path d="M224 480h640a32 32 0 1 1 0 64H224a32 32 0 0 1 0-64z" fill="#000000" />
+                        <path d="m237.248 512 265.408 265.344a32 32 0 0 1-45.312 45.312l-288-288a32 32 0 0 1 0-45.312l288-288a32 32 0 1 1 45.312 45.312L237.248 512z" fill="#000000" />
+                      </svg>
+                    </div>
+                    <span className="translate-x-4 whitespace-nowrap">{item.label}</span>
                   </Link>
                 );
               }

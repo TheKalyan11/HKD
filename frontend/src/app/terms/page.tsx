@@ -11,7 +11,7 @@ export const metadata: Metadata = constructMetadata({
 const sections = [
   {
     id: 1,
-    title: "What Do We Do With Your Information?",
+    title: "What Do We Do With Your Information ?",
     content: [
       "When you purchase something from our store, as part of the buying and selling process, we collect the personal information you give us such as your name, address and email address.",
       "When you browse our store, we also automatically receive your computer's internet protocol (IP) address in order to provide us with information that helps us learn about your browser and operating system.",
@@ -23,11 +23,11 @@ const sections = [
     title: "Consent",
     content: [
       {
-        heading: "How do you get my consent?",
+        heading: "How do you get my consent ?",
         text: "When you provide us with personal information to complete a transaction, verify your credit card, place an order, arrange for a delivery or return a purchase, we imply that you consent to our collecting it and using it for that specific reason only. If we ask for your personal information for a secondary reason, like marketing, we will either ask you directly for your expressed consent or provide you with an opportunity to say no.",
       },
       {
-        heading: "How do I withdraw my consent?",
+        heading: "How do I withdraw my consent ?",
         text: `If after you opt-in, you change your mind, you may withdraw your consent for us to contact you, for the continued collection, use or disclosure of your information, at anytime, by contacting us at ${EMAIL_ADDRESS} or mailing us at: ${ADDRESS_FULL}.`,
       },
     ],
@@ -151,7 +151,13 @@ export default function TermsPage() {
                   {section.id}
                 </div>
                 <h2 className="text-[#0f4c81] font-bold text-lg">
-                  Section {section.id} – {section.title}
+                  Section {section.id} – {section.title.endsWith("?") ? (
+                    <>
+                      {section.title.slice(0, -1).trimEnd()} <span className="font-sans">?</span>
+                    </>
+                  ) : (
+                    section.title
+                  )}
                 </h2>
               </div>
 
@@ -164,7 +170,15 @@ export default function TermsPage() {
                     </p>
                   ) : (
                     <div key={idx}>
-                      <h3 className="font-semibold text-gray-800 mb-1">{item.heading}</h3>
+                      <h3 className="font-semibold text-gray-800 mb-1">
+                        {item.heading.endsWith("?") ? (
+                          <>
+                            {item.heading.slice(0, -1).trimEnd()} <span className="font-sans">?</span>
+                          </>
+                        ) : (
+                          item.heading
+                        )}
+                      </h3>
                       <p className="text-gray-600 leading-relaxed text-[15px]">{item.text}</p>
                     </div>
                   )

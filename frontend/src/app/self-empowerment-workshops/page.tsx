@@ -58,7 +58,7 @@ const SESSIONS_DATA: SessionItem[] = [
     title: "Rise above the roles",
     text: [
       "A son. A Student. An Employee. A Brother. A Citizen. Playing a double role is a highly challenging feat. What if you had to play multiple roles in reality? As a matter of fact, we all adorn several roles in our lives, although some with more fulfilment than the others.",
-      "Take a look around- amidst all those roleplay, whom do you really identify with? Who is the Real 'You'? Temporal Roles come and vanish. What Role do you Eternally Play?"
+      "Take a look around- amidst all those roleplay, whom do you really identify with ? Who is the Real 'You' ? Temporal Roles come and vanish. What Role do you Eternally Play ?"
     ],
     image: "/workshops/empowerment/session-1.jpg",
     bgAccent: "from-blue-600/10 to-indigo-600/10",
@@ -71,8 +71,8 @@ const SESSIONS_DATA: SessionItem[] = [
     tagline: "Game of Identities",
     title: "Pleasure beyond the persona",
     text: [
-      "Both Adolf Hitler and Nelson Mandela looked irresistibly innocent at birth. But while the former took away millions of lives, the latter kindled life into the Africans who were almost dead. A person is known by his deeds and demeanor. But beyond that, what is he at all?",
-      "Is there no identity of ours beyond our looks and character? Have we ever seen our Inner 'Me'?"
+      "Both Adolf Hitler and Nelson Mandela looked irresistibly innocent at birth. But while the former took away millions of lives, the latter kindled life into the Africans who were almost dead. A person is known by his deeds and demeanor. But beyond that, what is he at all ?",
+      "Is there no identity of ours beyond our looks and character ? Have we ever seen our Inner 'Me' ?"
     ],
     image: "/workshops/empowerment/session-2.jpg",
     bgAccent: "from-indigo-600/10 to-purple-600/10",
@@ -85,10 +85,10 @@ const SESSIONS_DATA: SessionItem[] = [
     badge: "SESSION 3",
     category: "Destiny demystified",
     tagline: "Destiny demystified",
-    title: "Fruit : Fate or Fag?",
+    title: "Fruit : Fate or Fag ?",
     text: [
       "Robert Boyle discovered that there is a perfect correlation between the pressure, volume and temperature of any thermodynamic system. This law works literally everywhere.",
-      "When there is strict adherence to physical laws in all spheres of reality, why say that our lives are running merely on chance? Are there any Natural Laws governing us?"
+      "When there is strict adherence to physical laws in all spheres of reality, why say that our lives are running merely on chance ? Are there any Natural Laws governing us ?"
     ],
     image: "/workshops/empowerment/session-3.jpg",
     bgAccent: "from-purple-600/10 to-pink-600/10",
@@ -101,8 +101,8 @@ const SESSIONS_DATA: SessionItem[] = [
     tagline: "Destiny demystified",
     title: "Decoding the Duty",
     text: [
-      "Duty is Devotion! It is sacred. Really? Picture this! You are a soldier on the edge of our national border, whose duty is to defend our country. Another soldier on the other side of the border reckons his duty is to kill you!",
-      "Whose duty is more valuable? Each have opposing goals! What is Real Duty? How should we render it?"
+      "Duty is Devotion! It is sacred. Really ? Picture this! You are a soldier on the edge of our national border, whose duty is to defend our country. Another soldier on the other side of the border reckons his duty is to kill you!",
+      "Whose duty is more valuable ? Each have opposing goals! What is Real Duty ? How should we render it ?"
     ],
     image: "/workshops/empowerment/session-4.jpg",
     bgAccent: "from-rose-600/10 to-orange-600/10",
@@ -148,7 +148,7 @@ const SESSIONS_DATA: SessionItem[] = [
     title: "Know modes Know moods",
     text: [
       "Trace your day- Enlist your Emotions. You Feel... Fresh, Happy, Jubilant, Angry, Frustrated, Tired, Hopeful, Sleepy, Satisfied, Distraught.",
-      "What is causing this see-saw of emotions? Why do you get angry on an apparently good day? Why is every day not the same? Why am I forced to assume some of these feelings?"
+      "What is causing this see-saw of emotions ? Why do you get angry on an apparently good day ? Why is every day not the same ? Why am I forced to assume some of these feelings ?"
     ],
     image: "/workshops/empowerment/session-7.jpg",
     bgAccent: "from-teal-600/10 to-cyan-600/10",
@@ -207,7 +207,7 @@ const SESSIONS_DATA: SessionItem[] = [
     tagline: "Desire Management",
     title: "Deserve and Desire",
     text: [
-      "I cannot buy a Ferrari with a mere Rs.100 in my pocket. I have to earn lots of money. When we aspire to get something, to achieve some dreams, we don't look into our pocket! Should we?",
+      "I cannot buy a Ferrari with a mere Rs.100 in my pocket. I have to earn lots of money. When we aspire to get something, to achieve some dreams, we don't look into our pocket! Should we ?",
       "Yes. There is a price to pay for every amenity that we enjoy in life. The cost may be in rupees, or subtle currency, payment is a must."
     ],
     image: "/workshops/empowerment/session-11.jpg",
@@ -561,7 +561,13 @@ export default function SelfEmpowermentWorkshopsPage() {
 
                   {/* Title */}
                   <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-tight mb-6">
-                    {currentSession.title}
+                    {currentSession.title.endsWith("?") ? (
+                      <>
+                        {currentSession.title.slice(0, -1).trimEnd()} <span className="font-sans">?</span>
+                      </>
+                    ) : (
+                      currentSession.title
+                    )}
                   </h3>
 
                   {/* Body Paragraphs */}
@@ -754,7 +760,7 @@ export default function SelfEmpowermentWorkshopsPage() {
               ⚡ High-Performance Mindset
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight leading-tight">
-              Why Are These Workshops Different?
+              Why Are These Workshops Different <span className="font-sans">?</span>
             </h2>
             <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
               True empowerment is not motivational fluff—it is understanding the immutable laws of nature, psychology, and inner leadership as taught in the Vedic wisdom of Bhagavad Gita.

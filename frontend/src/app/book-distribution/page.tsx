@@ -34,31 +34,6 @@ function Reveal({
 }
 
 /* ── Inline SVG icons ─────────────────────────────────── */
-const SvgHeart = ({ className = "w-6 h-6" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
-  </svg>
-);
-
-const SvgUsers = ({ className = "w-6 h-6" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M23 21v-2a4 4 0 00-3-3.87" />
-    <path d="M16 3.13a4 4 0 010 7.75" />
-  </svg>
-);
-
-const SvgShare = ({ className = "w-6 h-6" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="18" cy="5" r="3" />
-    <circle cx="6" cy="12" r="3" />
-    <circle cx="18" cy="19" r="3" />
-    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-  </svg>
-);
-
 const SvgGradCap = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M22 10l-10-5L2 10l10 5 10-5z" />
@@ -107,7 +82,7 @@ export default function BookDistributionPage() {
       icon: <SvgGradCap className="w-5 h-5 text-amber-600" />,
       title: "Schools & Colleges",
       desc: "Interactive sessions, storytelling, and discussions help students apply Gita teachings in daily life.",
-      image: "/hero/Warm Satsang Lecture Hall Gathering.png",
+      image: "/Photo from Vishwas Murthy(1).jpg",
       stats: "15,000+ Students",
       action: "Sponsor Books",
     },
@@ -165,9 +140,9 @@ export default function BookDistributionPage() {
                   </p>
                 </div>
                 
-                <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-[#072149] mb-6 leading-[1.1] font-bold drop-shadow-[0_2px_10px_rgba(255,255,255,1)]">
+                <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading text-[#072149] mb-6 leading-[1.1] font-bold drop-shadow-[0_2px_10px_rgba(255,255,255,1)]">
                   Bhagavad Gita <br className="hidden md:block" />
-                  <span className="font-instrument text-amber-600 font-medium">
+                  <span className="font-heading text-amber-600 font-bold">
                     Book Distribution
                   </span>
                 </h1>
@@ -259,7 +234,7 @@ export default function BookDistributionPage() {
                 <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-black/10 to-transparent pointer-events-none" />
                 <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-[#072149]/20 pointer-events-none" />
                 <div className="relative z-10">
-                  <h2 className="text-2xl sm:text-3xl md:text-[36px] font-extrabold text-[#072149] tracking-tight mb-4">
+                  <h2 className="text-2xl sm:text-3xl md:text-[36px] font-heading font-extrabold text-[#072149] tracking-tight mb-4">
                     About Gita <span className="text-[#d4af37]">Distribution</span>
                   </h2>
                   <div className="w-16 h-[3px] bg-amber-500 mb-6 rounded-full" />
@@ -280,7 +255,7 @@ export default function BookDistributionPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs">TRANSFORMATION & WISDOM</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-3xl text-[#072149] font-extrabold">About Gita <span className="text-[#d4af37]">Distribution</span></h2>
+            <h2 className="text-4xl md:text-5xl font-heading text-[#072149] font-extrabold tracking-tight">About Gita <span className="text-[#d4af37]">Distribution</span></h2>
           </Reveal>
           
           <div className="flex flex-col gap-6">
@@ -310,7 +285,7 @@ export default function BookDistributionPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">OUR INITIATIVES</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-2">
+            <h2 className="text-4xl md:text-5xl font-heading font-extrabold text-[#072149] tracking-tight mb-2">
               Where We <span className="text-[#d4af37]">Reach</span>
             </h2>
           </Reveal>
@@ -331,21 +306,9 @@ export default function BookDistributionPage() {
                   {/* Card Content */}
                   <div className="px-2 flex-grow flex flex-col justify-between">
                     <div>
-                      {/* Title & Verified Badge */}
-                      <div className="flex items-center gap-2 mb-2">
-                        <h3 className="text-xl sm:text-2xl font-bold text-[#072149] tracking-tight">
-                          {item.title}
-                        </h3>
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-label="Verified Program"
-                          className="w-5 h-5 shrink-0 text-[#072149]"
-                        >
-                          <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
-                          <path d="M8.5 12.5l2.3 2.3 4.7-5.1" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
+                      <h3 className="text-xl sm:text-2xl font-heading font-bold text-[#072149] tracking-tight mb-2">
+                        {item.title}
+                      </h3>
 
                       {/* Description */}
                       <p className="text-[#5c5245] text-[15px] leading-relaxed mb-6 font-normal">
@@ -387,7 +350,7 @@ export default function BookDistributionPage() {
               <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">JOIN THE MISSION</span>
               <div className="h-px w-10 bg-current"></div>
             </div>
-            <h2 className="text-4xl md:text-5xl text-[#072149] font-extrabold tracking-tight mb-2">
+            <h2 className="text-4xl md:text-5xl font-heading text-[#072149] font-extrabold tracking-tight mb-2">
               Get <span className="text-[#d4af37]">Involved</span>
             </h2>
           </Reveal>
@@ -395,7 +358,6 @@ export default function BookDistributionPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: <SvgHeart className="w-5 h-5" />,
                 title: "Donate",
                 accent: "Support",
                 subtitle: "Logistics & Outreach",
@@ -405,7 +367,6 @@ export default function BookDistributionPage() {
                 link: "/donate",
               },
               {
-                icon: <SvgUsers className="w-5 h-5" />,
                 title: "Volunteer",
                 accent: "With Us",
                 subtitle: "Community Seva",
@@ -415,7 +376,6 @@ export default function BookDistributionPage() {
                 link: "/volunteer",
               },
               {
-                icon: <SvgShare className="w-5 h-5" />,
                 title: "Spread",
                 accent: "the Word",
                 subtitle: "Share & Inspire",
@@ -428,14 +388,9 @@ export default function BookDistributionPage() {
               <Reveal key={i} delay={i * 100} className="h-full">
                 <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-b from-[#f8fafc] via-[#ecfeff]/50 to-[#cffaffe6] p-6 sm:p-7 border border-white/80 shadow-[0_15px_40px_rgba(6,182,212,0.12)] hover:shadow-[0_20px_50px_rgba(6,182,212,0.22)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between h-full group">
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-0.5">
-                      <h3 className="text-2xl font-bold text-[#072149] tracking-tight">
-                        {item.title} <span className="text-[#d4af37]">{item.accent}</span>
-                      </h3>
-                      <span className="w-9 h-9 rounded-full bg-white/90 border border-white/90 text-[#072149] flex items-center justify-center shrink-0 shadow-2xs">
-                        {item.icon}
-                      </span>
-                    </div>
+                    <h3 className="text-2xl font-heading font-bold text-[#072149] tracking-tight mb-0.5">
+                      {item.title} <span className="text-[#d4af37]">{item.accent}</span>
+                    </h3>
                     <p className="text-xs font-semibold uppercase tracking-wider text-cyan-800 mb-4">
                       {item.subtitle}
                     </p>

@@ -300,8 +300,8 @@ export default function YouthFOLKPage() {
             </button>
           </div>
 
-          {/* Text Container (Below on mobile, Overlaid on desktop) */}
-          <div className="relative md:absolute left-0 md:left-8 bottom-0 md:bottom-20 w-full md:w-auto max-w-2xl p-5 md:p-6 flex flex-col gap-4 pointer-events-none z-10 md:drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)] bg-[#0a0a0a] md:bg-transparent">
+          {/* Text Container (Hidden on mobile so only video displays, Overlaid on desktop) */}
+          <div className="hidden md:flex md:absolute left-8 bottom-20 w-auto max-w-2xl p-6 flex-col gap-4 pointer-events-none z-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)] bg-transparent">
             <div className="w-full">
               <span className="text-xs uppercase font-bold tracking-widest text-[#f5c518] mb-1 block">
                 Featured Video {currentVideoIndex + 1} of {videos.length}
@@ -565,13 +565,10 @@ export default function YouthFOLKPage() {
               </Reveal>
               
               <Reveal delay={0.1}>
-                <div className="flex items-start gap-3">
-                  <h2 className="text-4xl md:text-5xl font-extrabold text-[#02144c] leading-tight tracking-tight">
-                    Empowering Youth,<br />
-                    <span className="text-[#d99500] bg-gradient-to-r from-[#d99500] to-[#b7791f] bg-clip-text text-transparent">Enlightening Minds.</span>
-                  </h2>
-                  <img loading="lazy" src="https://img.icons8.com/?size=100&id=poVlgAcqxww6&format=png&color=000000" alt="Verified" className="w-10 h-10 md:w-12 md:h-12 object-contain shrink-0 mt-1 drop-shadow-md hover:scale-110 transition-transform duration-300" />
-                </div>
+                <h2 className="text-4xl md:text-5xl font-extrabold text-[#02144c] leading-tight tracking-tight">
+                  Empowering Youth,<br />
+                  <span className="text-[#d99500] bg-gradient-to-r from-[#d99500] to-[#b7791f] bg-clip-text text-transparent">Enlightening Minds.</span>
+                </h2>
               </Reveal>
 
               <Reveal delay={0.2}>
@@ -585,43 +582,6 @@ export default function YouthFOLKPage() {
                   Through engaging events, expert life coaching, rejuvenating retreats, and a caring community, we provide a holistic environment for personal and spiritual growth rooted in the ancient Vedic tradition.
                 </p>
               </Reveal>
-
-              {/* 2x2 Feature Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                {[
-                  {
-                    title: 'Mindfulness & Meditation',
-                    desc: 'Overcome stress and anxiety through structured practice.',
-                  },
-                  {
-                    title: 'Authentic Connection',
-                    desc: 'Build meaningful, value-based relationships.',
-                  },
-                  {
-                    title: 'Leadership Skills',
-                    desc: 'Unlock team-building, confidence, and leadership.',
-                  },
-                  {
-                    title: 'Higher Purpose',
-                    desc: 'Find a deep, spiritual meaning and direction in life.',
-                  },
-                ].map((item, idx) => (
-                  <Reveal key={idx} delay={0.4 + idx * 0.1}>
-                    <motion.div
-                      whileHover={{ y: -4, scale: 1.01 }}
-                      className="bg-white border border-[#E2D8C5]/30 rounded-xl p-4 shadow-sm hover:shadow-md hover:border-[#f5c518]/40 transition-all duration-300 flex gap-3 h-full"
-                    >
-                      <div className="w-6 h-6 shrink-0 mt-0.5">
-                        <img loading="lazy" src="https://img.icons8.com/?size=100&id=poVlgAcqxww6&format=png&color=000000" alt="Verified" className="w-full h-full object-contain drop-shadow-sm" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-sm text-[#02144c] mb-0.5">{item.title}</h4>
-                        <p className="text-xs text-[#64748B] leading-normal">{item.desc}</p>
-                      </div>
-                    </motion.div>
-                  </Reveal>
-                ))}
-              </div>
             </div>
 
             {/* Right Column: Layered Collage with Floating Badges */}
@@ -795,7 +755,7 @@ export default function YouthFOLKPage() {
       </section>
 
       {/* ── CLEAN STRUCTURED REGISTRATION FORM (JOIN FOLK DEHRADUN) ──────────────────────── */}
-      <section id="contact" className="bg-[#f0f4f9] font-sans text-[#202124] relative py-8 md:py-12">
+      <section id="contact" className="bg-[#faf8f5] font-sans text-[#202124] relative py-8 md:py-12">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <Reveal>
             {!sent ? (

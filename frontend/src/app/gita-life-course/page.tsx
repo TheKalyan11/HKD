@@ -37,9 +37,9 @@ function SocialBtn({ children, className }: { children: React.ReactNode; classNa
   );
 }
 
-/* ── PREMIUM MINIMALIST ICON SYSTEM (24x24, clean line-art) ── */
+/* ── PREMIUM MINIMALIST MONOCHROME ICON SYSTEM (24x24 architectural line-art) ── */
 
-const PIcon = ({ children, className = "w-12 h-12" }: { children: React.ReactNode; className?: string }) => (
+const PIcon = ({ children, className = "w-6 h-6" }: { children: React.ReactNode; className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     {children}
   </svg>
@@ -47,95 +47,121 @@ const PIcon = ({ children, className = "w-12 h-12" }: { children: React.ReactNod
 
 const PIBookOpen = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+    <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3H9a3 3 0 0 1 3 3v14.5a2.5 2.5 0 0 0-2.5-2.5H3.5A1.5 1.5 0 0 1 2 16.5v-12Z" />
+    <path d="M22 4.5A1.5 1.5 0 0 0 20.5 3H15a3 3 0 0 0-3 3v14.5a2.5 2.5 0 0 1 2.5-2.5h6A1.5 1.5 0 0 0 22 16.5v-12Z" />
+    <path d="M5.5 7.5h3" />
+    <path d="M5.5 11h3" />
+    <path d="M15.5 7.5h3" />
+    <path d="M15.5 11h3" />
   </PIcon>
 );
 
 const PICompass = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <circle cx="12" cy="12" r="10" />
-    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    <circle cx="12" cy="12" r="9.5" />
+    <circle cx="12" cy="12" r="1.25" />
+    <path d="M12 2.5v2" />
+    <path d="M12 19.5v2" />
+    <path d="M2.5 12h2" />
+    <path d="M19.5 12h2" />
+    <polygon points="15.8 8.2 13.5 13.5 8.2 15.8 10.5 10.5 15.8 8.2" />
   </PIcon>
 );
 
 const PIBrain = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M9.5 2A2.5 2.5 0 0 0 7 4.5C7 5 7.2 5.4 7.4 5.8A4.5 4.5 0 0 0 4 10c0 1.9 1.1 3.5 2.8 4.2A3 3 0 0 0 9 19h6a3 3 0 0 0 2.2-4.8A4.5 4.5 0 0 0 20 10a4.5 4.5 0 0 0-3.4-4.2A2.5 2.5 0 0 0 14.5 2 2.5 2.5 0 0 0 12 4.5a2.5 2.5 0 0 0-2.5-2.5Z" />
-    <path d="M12 4.5V19" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2.5" />
+    <path d="M12 19.5V22" />
+    <path d="M4.93 4.93l1.77 1.77" />
+    <path d="M17.3 17.3l1.77 1.77" />
+    <path d="M2 12h2.5" />
+    <path d="M19.5 12H22" />
+    <path d="M4.93 19.07l1.77-1.77" />
+    <path d="M17.3 6.7l1.77-1.77" />
   </PIcon>
 );
 
 const PIMap = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-    <line x1="9" y1="3" x2="9" y2="18" />
-    <line x1="15" y1="6" x2="15" y2="21" />
+    <path d="M12 21s6-5.3 6-10.5a6 6 0 1 0-12 0C6 15.7 12 21 12 21Z" />
+    <circle cx="12" cy="10.5" r="2.2" />
+    <path d="M5 20.5h14" />
   </PIcon>
 );
 
 const PILotus = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M12 22s-4-6-4-10a4 4 0 0 1 8 0c0 4-4 10-4 10z" />
-    <path d="M12 22s4-3 7-8a4 4 0 0 0-6-6" />
-    <path d="M12 22s-4-3-7-8a4 4 0 0 1 6-6" />
+    <path d="M12 4.5c1.8 2.4 2.5 5 2.5 7.5 0 2.5-1 4.5-2.5 6-1.5-1.5-2.5-3.5-2.5-6 0-2.5.7-5.1 2.5-7.5Z" />
+    <path d="M9.6 15.2C6.4 14.3 4.3 11.7 4 8.5c2.6.2 4.7 1.4 5.9 3.2" />
+    <path d="M14.4 15.2c3.2-.9 5.3-3.5 5.6-6.7-2.6.2-4.7 1.4-5.9 3.2" />
+    <path d="M4.5 18.5h15" />
   </PIcon>
 );
 
 const PIMentor = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    <circle cx="9" cy="7.5" r="3" />
+    <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+    <circle cx="16.5" cy="9" r="2.25" />
+    <path d="M16.5 14a4.2 4.2 0 0 1 4 4.2v1.3" />
   </PIcon>
 );
 
 const PISpark = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M12 2L15 9l7 3-7 3-3 7-3-7-7-3 7-3z" />
+    <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3Z" />
+    <path d="M18.5 3.5v2" />
+    <path d="M17.5 4.5h2" />
   </PIcon>
 );
 
 const PIPresentation = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <rect width="20" height="14" x="2" y="3" rx="2" />
-    <path d="M8 21h8" />
-    <path d="M12 17v4" />
+    <rect width="18" height="12" x="3" y="4" rx="2" />
+    <path d="M8 20h8" />
+    <path d="M12 16v4" />
+    <path d="m7.5 12 3-3 2.5 2 3.5-3.5" />
   </PIcon>
 );
 
 const PINotebook = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" />
-    <rect width="16" height="20" x="4" y="2" rx="2" />
-    <path d="M16 2v20" />
+    <rect width="14" height="18" x="5" y="3" rx="2" />
+    <path d="M9 3v18" />
+    <path d="M12.5 8h3.5" />
+    <path d="M12.5 11.5h3.5" />
+    <path d="M3 7h2" />
+    <path d="M3 12h2" />
+    <path d="M3 17h2" />
   </PIcon>
 );
 
 const PIYoga = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-    <path d="M12 17v-7L9 7" />
-    <path d="M12 17l-3 5" />
-    <path d="M12 17l3 5" />
-    <path d="M12 10l3-3" />
+    <circle cx="12" cy="5.5" r="2" />
+    <path d="M12 9.5v5" />
+    <path d="M7.5 12.5c1.5-1.4 3-2 4.5-2s3 .6 4.5 2" />
+    <path d="M5.5 18.5c1.6-1.8 4-2.8 6.5-2.8s4.9 1 6.5 2.8" />
+    <path d="M8 18.5h8" />
   </PIcon>
 );
 
 const PIChat = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5v-7Z" />
+    <path d="M8.5 9.5h7" />
+    <path d="M8.5 12.5h4.5" />
   </PIcon>
 );
 
 const PIScroll = ({ className }: { className?: string }) => (
   <PIcon className={className}>
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-    <polyline points="14 2 14 8 20 8" />
-    <line x1="16" x2="8" y1="13" y2="13" />
-    <line x1="16" x2="8" y1="17" y2="17" />
-    <line x1="10" x2="8" y1="9" y2="9" />
+    <path d="M7 3.5h8.5L19 7v12a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z" />
+    <path d="M15.5 3.5V7H19" />
+    <path d="M9 11h6" />
+    <path d="M9 14.5h6" />
+    <path d="M9 17.5h3.5" />
   </PIcon>
 );
 
@@ -276,25 +302,14 @@ export default function GitaLifeCoursePage() {
     <div className="bg-[#faf8f5] font-sans">
 
       {/* ── HERO SECTION ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-8 md:py-12">
+      <section className="relative overflow-hidden z-10 bg-[#faf8f5] py-6 md:py-10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-
           {/* Decorative Tag */}
-          <div className="flex items-center gap-3 text-[#d4af37] mb-2">
+          <div className="flex items-center gap-3 text-[#d4af37] mb-5">
             <div className="h-px w-10 bg-current"></div>
             <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">HARE KRISHNA MOVEMENT DEHRADUN</span>
             <div className="h-px w-10 bg-current"></div>
           </div>
-
-          {/* Page Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#072149] tracking-tight mb-3">
-            Gita Life <span className="text-[#d4af37]">Course</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="text-[#5c5245] max-w-2xl text-[16px] sm:text-[18px] leading-relaxed font-medium mb-6">
-            A systematic foundation course on Shrimad Bhagavad Gita to discover purpose, inner peace, and divine wisdom.
-          </p>
 
           {/* Hero Banner Card */}
           <div className="w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-[#eae4d5]">
@@ -303,7 +318,6 @@ export default function GitaLifeCoursePage() {
               className="w-full h-auto block"
             />
           </div>
-
         </div>
       </section>
 
@@ -443,12 +457,12 @@ export default function GitaLifeCoursePage() {
                 {curriculumTabs.map((tab, i) => (
                   <AnimeReveal key={i} direction="up" delay={80 + i * 50} className="h-full">
                     <div className="group bg-white rounded-[24px] p-7 border border-[#eae4d5] shadow-[0_6px_24px_rgba(7,33,73,0.04)] hover:shadow-[0_14px_36px_rgba(7,33,73,0.09)] hover:border-[#d4af37]/80 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
-                      {/* Card Top Bar: Icon + Module Number */}
+                      {/* Card Top Bar: Minimalist Monochrome Icon + Module Number */}
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-12 h-12 rounded-2xl bg-[#faf8f5] border border-[#eae4d5] flex items-center justify-center text-[#072149] group-hover:bg-[#072149] group-hover:text-[#d4af37] group-hover:border-[#072149] transition-colors duration-300 shrink-0">
+                        <div className="w-12 h-12 rounded-2xl bg-white border border-black/15 flex items-center justify-center text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.04)] group-hover:bg-[#111111] group-hover:text-white group-hover:border-[#111111] transition-all duration-300 shrink-0">
                           <tab.Icon className="w-6 h-6" />
                         </div>
-                        <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#d4af37] bg-[#faf8f5] border border-[#eae4d5] px-3 py-1 rounded-full">
+                        <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#111111]/70 bg-[#faf8f5] border border-black/10 px-3 py-1 rounded-full">
                           Module {String(i + 1).padStart(2, "0")}
                         </span>
                       </div>
@@ -479,86 +493,86 @@ export default function GitaLifeCoursePage() {
           </section>
 
           {/* ══ SCROLLING BANNER ═══════════════════════════════════ */}
-          <div className="bg-[#072149] text-[#5c5245] overflow-hidden py-4 border-y border-amber-500/30 relative z-10 flex items-center shadow-lg">
+          <div className="bg-[#0e0e10] text-white overflow-hidden py-4 border-y border-white/15 relative z-10 flex items-center shadow-lg">
             <motion.div
               animate={{ x: ["0%", "-50%"] }}
               transition={{ ease: "linear", duration: 30, repeat: Infinity }}
-              className="flex whitespace-nowrap gap-12 w-max"
+              className="flex whitespace-nowrap gap-10 w-max"
             >
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="flex items-center gap-12 shrink-0">
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-white">Hare Krishna Hare Rama</span>
-                  <PILotus className="w-5 h-5 text-amber-400" />
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-white">Gita Life Course</span>
-                  <PISpark className="w-5 h-5 text-amber-400" />
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-white">Transform Your Life</span>
-                  <PIBookOpen className="w-5 h-5 text-amber-400" />
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-bold text-white">Spiritual Journey</span>
-                  <PILotus className="w-5 h-5 text-amber-400" />
+                <div key={i} className="flex items-center gap-10 shrink-0">
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-semibold text-white/95">Hare Krishna Hare Rama</span>
+                  <span className="text-white/40 text-sm select-none">•</span>
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-semibold text-white/95">Gita Life Course</span>
+                  <span className="text-white/40 text-sm select-none">•</span>
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-semibold text-white/95">Transform Your Life</span>
+                  <span className="text-white/40 text-sm select-none">•</span>
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.3em] font-semibold text-white/95">Spiritual Journey</span>
+                  <span className="text-white/40 text-sm select-none">•</span>
                 </div>
               ))}
             </motion.div>
           </div>
 
-  {/* ══ SPECIAL FEATURES — redesigned with image & text ═════════════════ */ }
-  <section className="bg-[#faf8f5]/95 backdrop-blur-3xl px-5 sm:px-10 lg:px-20 relative overflow-hidden border-y border-[#eae4d5] py-8 md:py-12">
-    <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
-      style={{ backgroundImage: "radial-gradient(circle, #000000 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-    <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-amber-400/30 blur-[80px] -translate-y-1/2 translate-x-1/4" />
+          {/* ══ SPECIAL FEATURES — redesigned with image & text ═════════════════ */}
+          <section className="bg-[#faf8f5]/95 backdrop-blur-3xl px-5 sm:px-10 lg:px-20 relative overflow-hidden border-y border-[#eae4d5] py-8 md:py-12">
+            <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
+              style={{ backgroundImage: "radial-gradient(circle, #000000 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+            <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-amber-400/30 blur-[80px] -translate-y-1/2 translate-x-1/4" />
 
-    <div className="max-w-7xl mx-auto relative z-10">
-      <AnimeReveal direction="up" delay={80} className="mb-10">
-        <div className="max-w-3xl">
-          <div className="flex items-center gap-3 text-[#d4af37] mb-2">
-            <div className="h-px w-10 bg-current"></div>
-            <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">WHAT YOU GET</span>
-            <div className="h-px w-10 bg-current"></div>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-4">
-            Special <span className="text-[#d4af37]">Features</span>
-          </h2>
-          <p className="text-[#5c5245] text-[16px] sm:text-[17px] md:text-[18px] leading-relaxed font-normal">
-            Every detail of the Gita Life Course is designed to make your learning immersive,
-            practical, and deeply personal. Here&apos;s what comes with your enrollment.
-          </p>
-        </div>
-      </AnimeReveal>
-
-      <div className="flex flex-col gap-12 lg:gap-16 items-center">
-
-        {/* Top Image (Larger) */}
-        <AnimeReveal direction="up" delay={120} className="w-full max-w-5xl">
-          <div className="relative w-full rounded-[2.5rem] overflow-hidden shadow-[0_20px_80px_rgba(7,33,73,0.12)] border border-white/50 group bg-white/40 backdrop-blur-xl p-4 md:p-6">
-            <div className="absolute inset-0 bg-gradient-to-tr from-rose-50/20 to-amber-50/20 pointer-events-none" />
-            <img loading="lazy" src="/vrn2.jpg"
-              alt="Gita Life Course Special Features"
-              className="w-full h-auto max-h-[400px] object-cover object-center rounded-2xl shadow-sm transform group-hover:scale-[1.01] transition-transform duration-700 ease-out relative z-10"
-            />
-          </div>
-        </AnimeReveal>
-
-        {/* Bottom Cards (All 6) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-          {specialFeatures.map(({ Icon, label, desc }, i) => (
-            <AnimeReveal key={i} direction="up" delay={100 + i * 50}>
-              <motion.div
-                whileHover={{ y: -5 }}
-                className="bg-white/40 backdrop-blur-xl border border-white/60 p-6 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(11,93,183,0.08)] hover:border-white h-full transition-all duration-300"
-              >
-                <div className="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center text-[#0B5DB7] mb-5 shrink-0">
-                  <Icon className="w-6 h-6" />
+            <div className="max-w-7xl mx-auto relative z-10">
+              <AnimeReveal direction="up" delay={80} className="mb-10">
+                <div className="max-w-3xl">
+                  <div className="flex items-center gap-3 text-[#d4af37] mb-2">
+                    <div className="h-px w-10 bg-current"></div>
+                    <span className="uppercase tracking-[0.2em] font-bold text-xs sm:text-sm">WHAT YOU GET</span>
+                    <div className="h-px w-10 bg-current"></div>
+                  </div>
+                  <h2 className="text-4xl md:text-5xl font-extrabold text-[#072149] tracking-tight mb-4">
+                    Special <span className="text-[#d4af37]">Features</span>
+                  </h2>
+                  <p className="text-[#5c5245] text-[16px] sm:text-[17px] md:text-[18px] leading-relaxed font-normal">
+                    Every detail of the Gita Life Course is designed to make your learning immersive,
+                    practical, and deeply personal. Here&apos;s what comes with your enrollment.
+                  </p>
                 </div>
-                <h3 className="text-lg text-[#072149] mb-3" style={{ fontWeight: 700 }}>{label}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
-              </motion.div>
-            </AnimeReveal>
-          ))}
-        </div>
+              </AnimeReveal>
 
-      </div>
+              <div className="flex flex-col gap-12 lg:gap-16 items-center">
 
-    </div>
-  </section>
+                {/* Top Image (Larger) */}
+                <AnimeReveal direction="up" delay={120} className="w-full max-w-5xl">
+                  <div className="relative w-full rounded-[2.5rem] overflow-hidden shadow-[0_20px_80px_rgba(7,33,73,0.12)] border border-white/50 group bg-white/40 backdrop-blur-xl p-4 md:p-6">
+                    <div className="absolute inset-0 bg-gradient-to-tr from-rose-50/20 to-amber-50/20 pointer-events-none" />
+                    <img loading="lazy" src="/vrn2.jpg"
+                      alt="Gita Life Course Special Features"
+                      className="w-full h-auto max-h-[400px] object-cover object-center rounded-2xl shadow-sm transform group-hover:scale-[1.01] transition-transform duration-700 ease-out relative z-10"
+                    />
+                  </div>
+                </AnimeReveal>
+
+                {/* Bottom Cards (All 6) */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+                  {specialFeatures.map(({ Icon, label, desc }, i) => (
+                    <AnimeReveal key={i} direction="up" delay={100 + i * 50}>
+                      <motion.div
+                        whileHover={{ y: -5 }}
+                        className="group bg-white/80 backdrop-blur-xl border border-black/10 p-6 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.08)] hover:border-black/20 h-full transition-all duration-300"
+                      >
+                        <div className="w-12 h-12 bg-[#111111] text-white border border-black/10 rounded-2xl shadow-sm flex items-center justify-center mb-5 shrink-0 group-hover:bg-white group-hover:text-[#111111] group-hover:border-black/20 transition-all duration-300">
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-lg font-heading text-[#072149] mb-3" style={{ fontWeight: 700 }}>{label}</h3>
+                        <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+                      </motion.div>
+                    </AnimeReveal>
+                  ))}
+                </div>
+
+              </div>
+
+            </div>
+          </section>
 
         </div>
       </div>

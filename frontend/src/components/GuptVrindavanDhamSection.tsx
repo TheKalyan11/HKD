@@ -164,7 +164,7 @@ export default function GuptVrindavanDhamSection() {
 
             {/* Paragraph 2 (Quote exact style without custom box) */}
             <p className="text-base sm:text-lg text-[#374151] leading-relaxed">
-              <strong className="text-[#111827] font-bold">Srila Prabhupada</strong>, the Founder-Acharya of the International Society for Krishna Consciousness, stated, <span className="">&quot;Unless you change the society, how can you make social welfare?&quot;</span>
+              <strong className="text-[#111827] font-bold">Srila Prabhupada</strong>, the Founder-Acharya of the International Society for Krishna Consciousness, stated, <span className="">&quot;Unless you change the society, how can you make social welfare ?&quot;</span>
             </p>
 
             {/* Bottom right decorative dot grid pattern (Screenshot Match) */}
